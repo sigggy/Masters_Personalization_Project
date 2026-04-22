@@ -1,0 +1,68 @@
+{
+  "best_epoch": 2,
+  "best_lambda": 1.0,
+  "best_val_metric": 0.5380938153570362,
+  "checkpoint_meta": {
+    "bake_response": {
+      "adapter_id": "user-BgCeVUcOzkexeJpSPRNomWQaQaD3",
+      "bake_factor": 0.807304093882844,
+      "scale": 0.6517398999999998,
+      "updated_tensors": 112
+    },
+    "checkpoint_tags_written": [
+      "last_epoch_5"
+    ],
+    "ema_lambda": 0.6517398999999998,
+    "lambda_history_tail": [
+      0.7989999999999999,
+      0.8593,
+      0.9015099999999998,
+      0.9310569999999998,
+      0.6517398999999998
+    ],
+    "last": {
+      "response": {
+        "adapter_id": "user-BgCeVUcOzkexeJpSPRNomWQaQaD3",
+        "checkpoint_bytes": 20226135,
+        "checkpoint_path": "/home/jacksigler/SN-personalization/lora_worker_checkpoints/user-BgCeVUcOzkexeJpSPRNomWQaQaD3/last_epoch_5.pt",
+        "tag": "last_epoch_5"
+      },
+      "saved_at": "2026-03-14T17:45:11.618549+00:00",
+      "tag": "last_epoch_5"
+    },
+    "requested_deactivation_reason": null,
+    "safe_bake_scale": 0.6517398999999998,
+    "training_token_usage": {
+      "calls": 37980,
+      "input_tokens": 67010090,
+      "output_tokens": 358155,
+      "total_tokens": 67368245
+    },
+    "training_token_usage_epoch": {
+      "calls": 7596,
+      "input_tokens": 13402018,
+      "output_tokens": 71631,
+      "total_tokens": 13473649
+    },
+    "validation": {
+      "ema_converged": false,
+      "ema_lambda": 0.6517398999999998,
+      "ema_lambda_previous": 0.9310569999999998,
+      "epoch_index": 5,
+      "lambda_metrics": {
+        "0.0": 0.5159844636988348,
+        "0.33": 0.5144905885867942,
+        "0.66": 0.4995518374663878,
+        "1.0": 0.5067224380041828
+      },
+      "lambda_star": 0.0,
+      "safe_bake_scale": 0.6517398999999998,
+      "val_star": 0.5159844636988348
+    }
+  },
+  "epochs_completed": 5,
+  "last_error": "early_stopping",
+  "status": "idle",
+  "updated_at": "2026-03-14T16:16:07.388559+00:00",
+  "user_id": "BgCeVUcOzkexeJpSPRNomWQaQaD3"
+}

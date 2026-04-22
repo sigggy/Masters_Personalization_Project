@@ -1,0 +1,18 @@
+[Unit]
+Description=Agent Tool API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/Users/jacksigler/Desktop/SN-personalization
+
+Environment=POSTGRES_URI=postgresql+psycopg2://admin:[password]@localhost:5432/manifold_personalization_research
+
+ExecStart=/Users/jacksigler/Desktop/SN-personalization/venv/bin/uvicorn manifold_experiments.agent_api.main:app --host 0.0.0.0 --port 8090
+
+User=jacksigler
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

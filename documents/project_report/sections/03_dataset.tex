@@ -1,0 +1,35 @@
+\section{Dataset}
+\label{sec:dataset}
+
+\subsection{Source Data}
+\label{sec:dataset-source-data}
+
+All user decision data used in this project was sourced from the Manifold Markets public API \cite{manifold_api}. Using the API, I collected user profiles, decision histories, and comments for all current users on the platform. In total, the dataset contains approximately $180{,}000$ users, $9{,}500{,}000$ user decisions (bets), and $560{,}000$ comments spanning December 2021 to February 2026.
+
+The data was normalized from the API into a local PostgreSQL database, which was used for storing and retrieving data throughout the project.
+
+Users are represented by a unique identifier along with associated metadata such as username and bio. All decisions (bets) and comments are linked back to this user identifier. Prediction markets on Manifold are internally represented as \textit{contracts}, which contain \textit{bets, comments, descriptions, outcome\_type (question type), and answer choices}. Manifold supports several market types, including \textit{binary, multiple\_choice, pseudo\_numeric, number, stonk, poll, and bountied\_question}; however, this project focuses only on \textit{binary} and \textit{multiple\_choice} markets.
+
+User decisions correspond to bets placed on markets, where users select an outcome and optionally stake currency to express confidence. In this work, I focus on predicting the direction of the bet (i.e., the selected outcome) and its timing, rather than the magnitude of the wager.
+
+Each training example is constructed as a tuple of the form \textit{(contract\_data, user\_data, ground\_truth\_decision)}.
+\subsection{User Filtering and Cohort Construction}
+
+
+Since users with high bet and comment activity are the most informative for this task, I filter the dataset to a subset of \textit{strongest\_users}, which are the users used for long-horizon prediction experiments. These 15 users are selected by removing accounts tagged as bots by the platform and ranking the remaining users by total bet and comment activity.
+
+Let $\mathcal{U}^{\star}$ denote this filtered set of strongest users. For each user $u \in \mathcal{U}^{\star}$, let their sequence of bets be ordered in canonical time:
+\[
+(b_1^{(u)}, b_2^{(u)}, \dots, b_{T_u}^{(u)}),
+\]
+where $T_u$ is the number of bets considered for user $u$ (capped at $13{,}000$).
+
+Collectively, these strongest users account for $794{,}014$ bets and $56{,}527$ comments.
+
+For each user $u$, this sequence is partitioned into three disjoint splits:
+\[
+(b_1^{(u)}, \dots, b_{T_u}^{(u)}) = \mathcal{D}_{\text{train}}^{(u)} \cup \mathcal{D}_{\text{val}}^{(u)} \cup \mathcal{D}_{\text{test}}^{(u)},
+\]
+where the splits respect temporal ordering and follow a fixed ratio of $0.59/0.26/0.15$.
+
+These splits are constructed once per user and remain fixed across all methods to ensure consistent evaluation. Methods that do not require training simply ignore $\mathcal{D}_{\text{train}}^{(u)}$ and $\mathcal{D}_{\text{val}}^{(u)}$. All reported accuracy metrics are computed exclusively on $\mathcal{D}_{\text{test}}^{(u)}$.

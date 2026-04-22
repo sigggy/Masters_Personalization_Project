@@ -1,0 +1,69 @@
+{
+  "best_epoch": 3,
+  "best_lambda": 0.33,
+  "best_val_metric": 0.36744464392579296,
+  "checkpoint_meta": {
+    "bake_response": {
+      "adapter_id": "user-sbeStmGsSKehLyVHwZDUTcAXtme2",
+      "bake_factor": 0.5566191067507474,
+      "scale": 0.30982482999999994,
+      "updated_tensors": 112
+    },
+    "checkpoint_tags_written": [
+      "last_epoch_6"
+    ],
+    "ema_lambda": 0.30982482999999994,
+    "lambda_history_tail": [
+      0.7989999999999999,
+      0.6582999999999999,
+      0.5598099999999999,
+      0.49086699999999994,
+      0.4426068999999999,
+      0.30982482999999994
+    ],
+    "last": {
+      "response": {
+        "adapter_id": "user-sbeStmGsSKehLyVHwZDUTcAXtme2",
+        "checkpoint_bytes": 20226135,
+        "checkpoint_path": "/home/jacksigler/SN-personalization/lora_worker_checkpoints/user-sbeStmGsSKehLyVHwZDUTcAXtme2/last_epoch_6.pt",
+        "tag": "last_epoch_6"
+      },
+      "saved_at": "2026-03-14T22:56:54.113746+00:00",
+      "tag": "last_epoch_6"
+    },
+    "requested_deactivation_reason": null,
+    "safe_bake_scale": 0.30982482999999994,
+    "training_token_usage": {
+      "calls": 45498,
+      "input_tokens": 76598070,
+      "output_tokens": 494838,
+      "total_tokens": 77092908
+    },
+    "training_token_usage_epoch": {
+      "calls": 7583,
+      "input_tokens": 12766345,
+      "output_tokens": 82473,
+      "total_tokens": 12848818
+    },
+    "validation": {
+      "ema_converged": false,
+      "ema_lambda": 0.30982482999999994,
+      "ema_lambda_previous": 0.4426068999999999,
+      "epoch_index": 6,
+      "lambda_metrics": {
+        "0.0": 0.3399162178336326,
+        "0.33": 0.3384201077199282,
+        "0.66": 0.3267504488330341,
+        "1.0": 0.3357271095152603
+      },
+      "lambda_star": 0.0,
+      "safe_bake_scale": 0.30982482999999994,
+      "val_star": 0.3399162178336326
+    }
+  },
+  "epochs_completed": 6,
+  "last_error": "early_stopping",
+  "status": "idle",
+  "updated_at": "2026-03-14T21:34:20.027591+00:00",
+  "user_id": "sbeStmGsSKehLyVHwZDUTcAXtme2"
+}

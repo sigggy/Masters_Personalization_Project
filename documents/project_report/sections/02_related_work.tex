@@ -1,0 +1,9 @@
+\section{Related Work}
+
+Existing research on prediction markets primarily studies market-level behavior, including efficiency, microstructure, and manipulation, rather than learning or predicting individual decision policies \cite{burgi2025makersandtakers, rahman2025marketmicrostructure, rasooly2025manipulable, zhang2023abm}. Behavioral analyses in this domain are typically descriptive, focusing on aggregate patterns rather than modeling user-specific actions.
+
+Personalization research in large language models has focused on text generation, preference modeling, and recommendation tasks \cite{convai2dataset, zhang2018personachat}. More recent approaches incorporate retrieval-based memory and parameter-efficient fine-tuning to adapt models to users \cite{tan2024democratizing, li2024big5chat, zhao2025personalens}. However, these methods are typically evaluated on text similarity or preference alignment rather than the ability to predict user actions in a decision-making context. Approaches such as population-level fine-tuning and persona-level conditioning do not capture how a specific user’s decision logic evolves over time \cite{li2024big5chat, tan2024democratizing, zhao2025personalens}.
+
+Existing benchmarks for personalization measure consistency of generated text or alignment with stated preferences, but do not evaluate the accuracy of predicted actions in sequential decision settings \cite{zhang2018personachat, zhao2025personalens, geng2023p5}. As a result, there is no standard framework for assessing whether a model has learned an individual user’s decision policy.
+
+This setting can be viewed as learning a user-specific decision policy from behavioral data, which differs fundamentally from both preference modeling and language generation tasks.

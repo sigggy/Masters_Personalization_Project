@@ -1,0 +1,26 @@
+[Unit]
+Description=GPU Model Worker %i
+After=network.target
+
+[Service]
+Type=simple
+
+# The directory where main.py lives
+WorkingDirectory=/home/jacksigler/SN-personalization/gpu_api.py
+
+# Shared config comes from .env inside Python.
+# Worker-specific overrides:
+Environment="PORT=$((12000 + %i))"
+Environment="CUDA_VISIBLE_DEVICES=$(( %i / 2 ))"
+Environment=PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+
+# Launch your FastAPI LoRA/HuggingFace worker
+ExecStart=/home/jacksigler/SN-personalization/venv/bin/python main.py
+
+User=root
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

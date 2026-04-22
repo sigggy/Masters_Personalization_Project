@@ -1,0 +1,75 @@
+{
+  "bake_response": {
+    "adapter_id": "user-OEbsAczmbBc4Sl1bacYZNPJLLLc2",
+    "bake_factor": 0.9269843580125826,
+    "scale": 0.8593,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_2",
+    "best_epoch_2"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.8593,
+  "ema_lambda_previous": 0.7989999999999999,
+  "epoch_index": 2,
+  "epoch_total_training_seconds": 13413.933843209408,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999,
+    0.8593
+  ],
+  "lambda_metrics": {
+    "0.0": 0.49231242312423124,
+    "0.33": 0.5227552275522755,
+    "0.66": 0.5113776137761378,
+    "1.0": 0.5396678966789668
+  },
+  "lambda_star": 1.0,
+  "phase_durations_seconds": {
+    "persist": 0.3437708066776395,
+    "setup": 16.40078415069729,
+    "train": 5801.617027570028,
+    "validate": 7595.572260682005
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T20:30:48.404438+00:00",
+      "started_at": "2026-03-12T20:30:48.397826+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T20:30:48.397466+00:00",
+      "started_at": "2026-03-12T20:30:48.053684+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T16:47:30.863085+00:00",
+      "started_at": "2026-03-12T16:47:14.462307+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T18:24:12.480444+00:00",
+      "started_at": "2026-03-12T16:47:30.863428+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T20:30:48.053256+00:00",
+      "started_at": "2026-03-12T18:24:12.481012+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.8593,
+  "train_count": 7380,
+  "training_token_usage_epoch": {
+    "calls": 7380,
+    "input_tokens": 10278172,
+    "output_tokens": 61470,
+    "total_tokens": 10339642
+  },
+  "updated_at": "2026-03-12T20:30:48.404490+00:00",
+  "val_count": 3252,
+  "val_star": 0.5396678966789668
+}

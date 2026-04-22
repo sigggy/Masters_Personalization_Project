@@ -1,0 +1,75 @@
+{
+  "bake_response": {
+    "adapter_id": "user-7HhTMy4xECaVKvl5MmEAfVUkRCS2",
+    "bake_factor": 0.963638936531728,
+    "scale": 0.9285999999999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_2",
+    "best_epoch_2"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.9285999999999999,
+  "ema_lambda_previous": 0.8979999999999999,
+  "epoch_index": 2,
+  "epoch_total_training_seconds": 13029.370644670911,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.8979999999999999,
+    0.9285999999999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.45427641313998224,
+    "0.33": 0.46729801716484165,
+    "0.66": 0.529742527374963,
+    "1.0": 0.5442438591299201
+  },
+  "lambda_star": 1.0,
+  "phase_durations_seconds": {
+    "persist": 0.3337886999361217,
+    "setup": 15.773030155804008,
+    "train": 5344.614070968237,
+    "validate": 7668.649754846934
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T23:47:41.300176+00:00",
+      "started_at": "2026-03-12T23:47:41.293147+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T23:47:41.292777+00:00",
+      "started_at": "2026-03-12T23:47:40.958984+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T20:10:47.694015+00:00",
+      "started_at": "2026-03-12T20:10:31.920992+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T21:39:52.308436+00:00",
+      "started_at": "2026-03-12T20:10:47.694377+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T23:47:40.958620+00:00",
+      "started_at": "2026-03-12T21:39:52.308877+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.9285999999999999,
+  "train_count": 7668,
+  "training_token_usage_epoch": {
+    "calls": 7668,
+    "input_tokens": 11900182,
+    "output_tokens": 64387,
+    "total_tokens": 11964569
+  },
+  "updated_at": "2026-03-12T23:47:41.300209+00:00",
+  "val_count": 3379,
+  "val_star": 0.5442438591299201
+}

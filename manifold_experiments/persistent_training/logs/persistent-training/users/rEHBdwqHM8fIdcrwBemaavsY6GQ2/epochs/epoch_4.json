@@ -1,0 +1,76 @@
+{
+  "bake_response": {
+    "adapter_id": "user-rEHBdwqHM8fIdcrwBemaavsY6GQ2",
+    "bake_factor": 0.7576654934732081,
+    "scale": 0.5740569999999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_4"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.5740569999999999,
+  "ema_lambda_previous": 0.3915099999999999,
+  "epoch_index": 4,
+  "epoch_total_training_seconds": 7858.248165762518,
+  "improved": false,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999,
+    0.5592999999999999,
+    0.3915099999999999,
+    0.5740569999999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.450288646568313,
+    "0.33": 0.4474021808851828,
+    "0.66": 0.4506093649775497,
+    "1.0": 0.4506093649775497
+  },
+  "lambda_star": 1.0,
+  "phase_durations_seconds": {
+    "persist": 0.1824071891605854,
+    "setup": 15.631301694083959,
+    "train": 3497.394644455053,
+    "validate": 4345.03981242422
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-14T10:35:33.184799+00:00",
+      "started_at": "2026-03-14T10:35:33.177287+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-14T10:35:33.177030+00:00",
+      "started_at": "2026-03-14T10:35:32.994621+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-14T08:24:50.558904+00:00",
+      "started_at": "2026-03-14T08:24:34.927608+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-14T09:23:07.953855+00:00",
+      "started_at": "2026-03-14T08:24:50.559234+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-14T10:35:32.994268+00:00",
+      "started_at": "2026-03-14T09:23:07.954457+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.5740569999999999,
+  "train_count": 7077,
+  "training_token_usage_epoch": {
+    "calls": 7077,
+    "input_tokens": 11437464,
+    "output_tokens": 61389,
+    "total_tokens": 11498853
+  },
+  "updated_at": "2026-03-14T10:35:33.184843+00:00",
+  "val_count": 3118,
+  "val_star": 0.4506093649775497
+}

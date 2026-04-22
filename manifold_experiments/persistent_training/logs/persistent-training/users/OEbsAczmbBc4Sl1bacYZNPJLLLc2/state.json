@@ -1,0 +1,70 @@
+{
+  "best_epoch": 4,
+  "best_lambda": 0.66,
+  "best_val_metric": 0.5568880688806888,
+  "checkpoint_meta": {
+    "bake_response": {
+      "adapter_id": "user-OEbsAczmbBc4Sl1bacYZNPJLLLc2",
+      "bake_factor": 0.6729906767556293,
+      "scale": 0.4529164509999999,
+      "updated_tensors": 112
+    },
+    "checkpoint_tags_written": [
+      "last_epoch_7"
+    ],
+    "ema_lambda": 0.4529164509999999,
+    "lambda_history_tail": [
+      0.7989999999999999,
+      0.8593,
+      0.7005099999999999,
+      0.6883569999999999,
+      0.5808498999999999,
+      0.5055949299999999,
+      0.4529164509999999
+    ],
+    "last": {
+      "response": {
+        "adapter_id": "user-OEbsAczmbBc4Sl1bacYZNPJLLLc2",
+        "checkpoint_bytes": 20226135,
+        "checkpoint_path": "/home/jacksigler/SN-personalization/lora_worker_checkpoints/user-OEbsAczmbBc4Sl1bacYZNPJLLLc2/last_epoch_7.pt",
+        "tag": "last_epoch_7"
+      },
+      "saved_at": "2026-03-15T22:55:51.571636+00:00",
+      "tag": "last_epoch_7"
+    },
+    "requested_deactivation_reason": null,
+    "safe_bake_scale": 0.4529164509999999,
+    "training_token_usage": {
+      "calls": 51660,
+      "input_tokens": 71947204,
+      "output_tokens": 430290,
+      "total_tokens": 72377494
+    },
+    "training_token_usage_epoch": {
+      "calls": 7380,
+      "input_tokens": 10278172,
+      "output_tokens": 61470,
+      "total_tokens": 10339642
+    },
+    "validation": {
+      "ema_converged": false,
+      "ema_lambda": 0.4529164509999999,
+      "ema_lambda_previous": 0.5055949299999999,
+      "epoch_index": 7,
+      "lambda_metrics": {
+        "0.0": 0.49231242312423124,
+        "0.33": 0.5307503075030751,
+        "0.66": 0.48800738007380073,
+        "1.0": 0.4747847478474785
+      },
+      "lambda_star": 0.33,
+      "safe_bake_scale": 0.4529164509999999,
+      "val_star": 0.5307503075030751
+    }
+  },
+  "epochs_completed": 7,
+  "last_error": "early_stopping",
+  "status": "idle",
+  "updated_at": "2026-03-15T21:06:04.110304+00:00",
+  "user_id": "OEbsAczmbBc4Sl1bacYZNPJLLLc2"
+}

@@ -1,0 +1,135 @@
+\section{Methods}
+\label{sec:methods}
+
+
+%TODO ref the section 
+
+%As mentioned in section 3.1, the specific task for a personalization method is to maxmizie its accuracy of making the same decision as a specific users. More specificially, the method will iterate through all of the bets 
+%of a user, in canoncial time ordering meaning. Meaning bet i was always placed ealier in time than b i + 1. For each bet the methoud is given varying levels of contract_context and user_context based on the methods speicific implementation. Regardless of the method implementation, all context data is time gated, meaning only information before the bet was placed is ever available. In addition to this, since 
+%its possible for a user to make multiple decisisons for a single contract. No context data from the same contract is avaialnle to methods, even if those decisison happened in the past.  
+
+
+\subsection{Task Definition}
+\label{sec:methods-task-definition}
+
+
+As introduced in \strongsecref{sec:dataset-source-data}, the goal of a personalization method is to maximize its accuracy in reproducing the decisions of a specific user. Rather than predicting an objective outcome, the task is to match the user’s actual behavior.
+
+For a given user $u \in \mathcal{U}^{\star}$, the sequence of bets $(b_1^{(u)}, \dots, b_{T_u}^{(u)})$ is considered in canonical time order, where each bet $b_i^{(u)}$ occurs strictly before $b_{i+1}^{(u)}$.
+
+The evaluation proceeds sequentially through this timeline. At each step $i$, the method is asked to predict the decision associated with $b_i$, given only information that would have been available prior to that bet. This enforces a strict temporal constraint and prevents any form of future leakage.
+
+More concretely, each prediction at step $i$ is conditioned on two context sets:
+\[
+\mathcal{U}_i \quad \text{(user context)} \qquad \text{and} \qquad \mathcal{C}_i \quad \text{(contract context)}.
+\]
+
+\begin{itemize}
+    \item $\mathcal{U}_i$ contains information derived from the user’s past behavior (e.g., prior bets, comments, or aggregate statistics).
+    \item $\mathcal{C}_i$ contains information about the current contract associated with $b_i$ (e.g., market metadata, question text, or state).
+\end{itemize}
+
+Each prompting-based method receives the same static $\mathcal{C}_i$, which includes:
+
+\begin{itemize}
+    \item \textbf{question:} the market question text
+    \item \textbf{description:} additional context provided by the market
+    \item \textbf{outcome\_type:} the type of decision space (e.g., binary, multiple-choice)
+    \item \textbf{mechanism:} the market mechanism used
+    \item \textbf{volume:} total trading volume
+    \item \textbf{unique\_bettor\_count:} number of distinct participants
+\end{itemize}
+The exact construction of $\mathcal{U}_i$ depends on the specific method (e.g., retrieval-based, parameter-adapted, or agent-based). However, two constraints are enforced across all methods:
+
+\begin{enumerate}
+    \item \textbf{Temporal gating:} Both $\mathcal{U}_i$ and $\mathcal{C}_i$ are restricted to information available strictly before time step $i$. No future data is ever accessible.
+    
+    \item \textbf{Contract isolation:} Let $c_i$ denote the contract associated with bet $b_i$. Then $\mathcal{U}_i$ excludes all prior interactions between the same user and $c_i$. That is, even if the user has made earlier bets on $c_i$, these are not included in $\mathcal{U}_i$. This prevents trivial signal leakage in cases where users split a single decision into multiple smaller, repeated bets.
+\end{enumerate}
+
+At each step, the method produces a prediction $\hat{y}_i$ for the user’s true decision $y_i$, conditioned on $(\mathcal{U}_i, \mathcal{C}_i)$. Performance is measured by accuracy over the full sequence:
+\[
+\frac{1}{T} \sum_{i=1}^{T} \mathbf{1}[\hat{y}_i = y_i]
+\]
+
+This framing treats personalization as a sequential prediction problem over user decisions, where success is defined by the ability to consistently replicate an individual user’s choices over time.
+
+\subsection{Random Sampling Baseline (RSB)}
+
+The RSB is a simple statistical baseline that assigns a uniform probability over all possible decisions for each bet $b_i^{(u)}$. Let $|\mathcal{Y}_i|$ denote the number of possible decisions for the contract associated with $b_i^{(u)}$. Then the reported RSB accuracy for each prediction is $\frac{1}{|\mathcal{Y}_i|}$. The RSB requires no training and does not utilize any data from $\mathcal{D}_{\text{train}}^{(u)}$ or $\mathcal{D}_{\text{val}}^{(u)}$.
+
+
+\subsection{LLM Prompting Baseline (LPB)}
+
+The LPB is the first method that makes use of both $\mathcal{U}_i$ and $\mathcal{C}_i$ to produce user decision predictions. For each $b_i^{(u)}$, the LPB dynamically inserts this context into a master prompt (full prompt provided in \strongappref{app:lpb-prompt}) and asks the model to predict the decision made by the user.
+I used \textbf{Gemini 3.1 Pro Preview} for the LPB. A full list of the API hyperparams used in the experiment can be found in \strongappref{app:lpb-hype}.
+
+The LPB is restricted to "static" context information. Specifically, it receives the common $\mathcal{C}_i$ defined in \strongsecref{sec:methods-task-definition}, along with the following user-specific attributes for $\mathcal{U}_i$:
+
+\begin{itemize}
+    \item \textbf{username:} the user’s display name
+    \item \textbf{bio:} the user’s profile description
+    \item \textbf{balance:} current account balance
+    \item \textbf{total\_profit:} cumulative profit across all bets
+    \item \textbf{total\_volume:} total amount wagered
+    \item \textbf{follower\_count:} number of followers
+\end{itemize}
+
+The model is then asked to output a predicted decision outcome, which is extracted using a simple best-effort parser.
+
+The LPB receives a score of $1$ for $b_i^{(u)}$ if the parsed predicted outcome matches the ground truth decision, and $0$ otherwise. A score of $0$ is also assigned if the parsed prediction is not an element of $\mathcal{Y}_i$.
+\subsection{Per-User LoRA (PUL)}
+
+The PUL method builds directly upon the LPB by retaining a similar inference-time prompting mechanism while introducing a per-user adapter-based training procedure. This method uses \textbf{Qwen2.5-7B-Instruct} as the base model with LoRA adapters implemented via PEFT. Full training hyperparameters are provided in \strongappref{app:adapter-hype}.
+
+For training, each user $u \in \mathcal{U}^{\star}$ is assigned a persistent set of LoRA weights that capture their individual decision patterns. The model is trained on the user’s $\mathcal{D}_{\text{train}}^{(u)}$ split. For each $b_i^{(u)}$, a prompt is constructed similarly to the LPB, but the user context $\mathcal{U}_i$ is extended using retrieval over the user’s history.
+
+In particular, $\mathcal{U}_i$ is augmented with:
+\begin{itemize}
+    \item \textbf{Relevant user comments:} past comments with high semantic similarity to the current contract context
+    \item \textbf{Relevant user bets:} past decisions with high semantic similarity to the current contract context
+\end{itemize}
+
+The model is trained to predict the user’s decision given $(\mathcal{U}_i, \mathcal{C}_i)$, with loss computed on the predicted outcome tokens. Adapters are trained for 10 epochs, and checkpoint selection is performed using performance on $\mathcal{D}_{\text{val}}^{(u)}$.
+
+Additional details on the retrieval-augmented prompt are provided in \strongappref{app:adapter-prompt}, and a full description of the training and retrieval system is given in \strongsecref{sec:system-architecture}.
+\subsection{Agent-Based Method (ABM)}
+
+While the PUL approach extends the LPB through a training procedure, the ABM instead focuses on enhancing the inference-time prediction process. In particular, it expands the effective context for $\mathcal{U}_i$ and introduces a time-gated context compaction and retrieval mechanism. The ABM uses \textbf{Gemini 3.1 Pro Preview} as the base model. Full prompts and hyperparameters are provided in \strongappref{app:adapter-prompt}.
+
+As with previous methods, predictions are conditioned on the context tuple $(\mathcal{U}_i, \mathcal{C}_i)$. In the ABM, this context is constructed dynamically through an exploration phase, during which the model can issue tool calls to gather additional user-specific information.
+
+The available tools include:
+\begin{itemize}
+    \item \textbf{Recent user bets:} the user’s most recent prior bets (one per contract) before the prediction time
+    \item \textbf{User bet statistics:} aggregate summaries of the user’s historical behavior, including counts and answer distributions
+    \item \textbf{Relevant user bets:} past bets by the same user with high semantic similarity to the current contract
+    \item \textbf{Relevant contract comments:} prior comments on the current contract with high semantic similarity to the agent’s query
+\end{itemize}
+
+Through this exploration process, the model incrementally builds an enriched $\mathcal{U}_i$. Once the exploration phase is complete, the agent produces a final prediction using the same output format as the other methods.
+
+\subsection{Methods Summary}
+
+\strongtabref{methods-overview} consolidates the four method families before the discussion turns to the infrastructure that supports them in \strongsecref{sec:system-architecture}.
+
+\begin{center}
+    \begin{minipage}{\linewidth}
+        \centering
+        \footnotesize
+        \setlength{\tabcolsep}{3pt}
+        \renewcommand{\arraystretch}{1.12}
+        \begin{tabular}{@{}p{0.10\linewidth}p{0.17\linewidth}p{0.23\linewidth}cp{0.30\linewidth}@{}}
+            \toprule
+            \textbf{Method} & \textbf{Model} & \textbf{User Context} & \textbf{Training} & \textbf{Personalization Mechanism} \\
+            \midrule
+            RSB & None & None & No & Uniform random sampling over valid outcomes. \\
+            LPB & Gemini 3.1 Pro Preview & Static profile fields and aggregate user metadata & No & One-shot prompting over shared contract context and static user attributes. \\
+            PUL & Qwen2.5-7B-Instruct + PEFT LoRA & Static user data plus retrieved bets and comments & Yes & Train a persistent per-user adapter on retrieval-augmented prompts. \\
+            ABM & Gemini 3.1 Pro Preview & Tool-built user context plus retrieval and compacted memory & No & Dynamically gather and compress user evidence at inference time. \\
+            \bottomrule
+        \end{tabular}
+        \captionof{table}{Methods summary for the four personalization approaches}
+        \label{tab:methods-overview}
+    \end{minipage}
+\end{center}

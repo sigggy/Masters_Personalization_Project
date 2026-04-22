@@ -1,0 +1,67 @@
+{
+  "best_epoch": 1,
+  "best_lambda": 0.33,
+  "best_val_metric": 0.7016229712858927,
+  "checkpoint_meta": {
+    "bake_response": {
+      "adapter_id": "user-4JuXgDx47xPagH5mcLDqLzUSN5g2",
+      "bake_factor": 0.8412354010620332,
+      "scale": 0.7076769999999999,
+      "updated_tensors": 112
+    },
+    "checkpoint_tags_written": [
+      "last_epoch_4"
+    ],
+    "ema_lambda": 0.7076769999999999,
+    "lambda_history_tail": [
+      0.7989999999999999,
+      0.7572999999999999,
+      0.7281099999999998,
+      0.7076769999999999
+    ],
+    "last": {
+      "response": {
+        "adapter_id": "user-4JuXgDx47xPagH5mcLDqLzUSN5g2",
+        "checkpoint_bytes": 20226135,
+        "checkpoint_path": "/home/jacksigler/SN-personalization/lora_worker_checkpoints/user-4JuXgDx47xPagH5mcLDqLzUSN5g2/last_epoch_4.pt",
+        "tag": "last_epoch_4"
+      },
+      "saved_at": "2026-03-14T04:54:01.042199+00:00",
+      "tag": "last_epoch_4"
+    },
+    "requested_deactivation_reason": "ema_stop",
+    "safe_bake_scale": 0.7076769999999999,
+    "training_token_usage": {
+      "calls": 29088,
+      "input_tokens": 51056568,
+      "output_tokens": 255500,
+      "total_tokens": 51312068
+    },
+    "training_token_usage_epoch": {
+      "calls": 7272,
+      "input_tokens": 12764142,
+      "output_tokens": 63875,
+      "total_tokens": 12828017
+    },
+    "validation": {
+      "ema_converged": true,
+      "ema_lambda": 0.7076769999999999,
+      "ema_lambda_previous": 0.7281099999999998,
+      "epoch_index": 4,
+      "lambda_metrics": {
+        "0.0": 0.5823970037453183,
+        "0.33": 0.6317103620474407,
+        "0.66": 0.6604244694132334,
+        "1.0": 0.5106117353308365
+      },
+      "lambda_star": 0.66,
+      "safe_bake_scale": 0.7076769999999999,
+      "val_star": 0.6604244694132334
+    }
+  },
+  "epochs_completed": 4,
+  "last_error": "early_stopping",
+  "status": "idle",
+  "updated_at": "2026-03-14T03:12:21.519483+00:00",
+  "user_id": "4JuXgDx47xPagH5mcLDqLzUSN5g2"
+}

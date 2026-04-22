@@ -1,0 +1,78 @@
+\section{Discussion}
+
+\sectiontransition{Discussion}{What these results imply about personalization and why dynamic access to user context appears to matter so much.}
+
+\begin{frame}{Limitations}
+\small
+\begin{itemize}
+    \item \textbf{No ABM context control.} Cannot separate agentic retrieval gains from simply providing more context to the model.
+    
+    \item \textbf{No clean Qwen baseline.} Not measured in this experiment, though prior results suggest LoRA provides real gains.
+    \begin{itemize}
+        \item Prior run: Qwen Baseline 44.1\%, Gemini baseline 51.5\%, LoRA 53.0\% 
+    \end{itemize}
+    
+    \item \textbf{Possible bot contamination.} Filtering removes known bots, but some automated behavior may remain.
+    \item \textbf{Incomplete cost comparison.} Measured usage captures runtime and tokens, but not full API costs or training/compute overhead.
+\end{itemize}
+
+\end{frame}
+
+
+
+
+
+\begin{frame}{Conclusion}
+\small
+
+\begin{block}{Main Result}
+ABM achieves \textbf{67.3\% accuracy}, outperforming both PUL and LPB.
+\end{block}
+
+\begin{itemize}
+    \item \textbf{Inference-time reasoning dominates}: using user-specific context at prediction time outperforms static adapters.
+    
+    \item \textbf{Adapters still learn signal}: PUL matches LPB despite a smaller model, with user-specific $\lambda$ variation.
+    
+    \item \textbf{Training is inefficient}: most users peak early, suggesting large cost reductions.
+    
+    \item \textbf{Implication}: If an agent-based system can be used to cheaply and accurately simulate user decisions in markets, it could provide an edge in predicting the market itself.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Next Steps for Personalization? }
+    \Large
+    \begin{itemize}
+        \item New frontier models can handle large amounts of context 
+        \item Need better ways of identifying when a user gives a personalization signal 
+        \item Efficient ways of categorizing, storing, and retrieving these past signals 
+    \end{itemize}
+
+    \vspace{0.6em}
+    \begin{block}{Expected Direction}
+        I believe if these steps are met, models will see a huge jump in collaboration and usefulness based on becoming more personalized to a user
+    \end{block}
+\end{frame}
+
+\begin{frame}{Learning}
+    \textbf{New Skills:}
+    \begin{itemize}
+        \item embedding generation 
+        \item vector similarity 
+        \item retrieval-augmented prompt construction
+        \item open-weight LLM inference
+        \item LoRA adapter training
+        \item distributed GPU work
+        \item remote training/inference orchestration
+        \item constrained tool-call API design
+        \item agent-based context gathering
+        \item memory compaction for bounded prompts
+    \end{itemize}
+
+
+    
+\end{frame}
+
+
+

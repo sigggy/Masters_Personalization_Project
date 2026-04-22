@@ -1,0 +1,32 @@
+\newcommand{\outlineitem}[1]{\item \textbf{TODO:} #1}
+\newcommand{\needcite}{\textcolor{BrickRed}{[citation needed]}}
+\newcommand{\figref}[1]{Figure~\ref{fig:#1}}
+\newcommand{\tabref}[1]{Table~\ref{tab:#1}}
+\newcommand{\strongfigref}[1]{\hyperref[fig:#1]{\textbf{\textcolor{black}{Figure~\ref*{fig:#1}}}}}
+\newcommand{\strongtabref}[1]{\hyperref[tab:#1]{\textbf{\textcolor{black}{Table~\ref*{tab:#1}}}}}
+\newcommand{\strongsecref}[1]{\hyperref[#1]{\textbf{\textcolor{black}{Section~\ref*{#1}}}}}
+\newcommand{\strongappref}[1]{\hyperref[#1]{\textbf{\textcolor{black}{Appendix~\ref*{#1}}}}}
+
+\newcommand{\reportfigure}[4][0.9\linewidth]{%
+    \begin{figure}[!htbp]
+        \centering
+        \includegraphics[width=#1]{#2}
+        \caption{#3}
+        \label{fig:#4}
+    \end{figure}
+}
+
+\newcommand{\reporttableplaceholder}[2]{%
+    \begin{table}[tbp]
+        \centering
+        \caption{#1}
+        \label{tab:#2}
+        \begin{tabular}{ll}
+            \toprule
+            Metric & Value \\
+            \midrule
+            TODO & TODO \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+}

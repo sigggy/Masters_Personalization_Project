@@ -1,0 +1,78 @@
+{
+  "bake_response": {
+    "adapter_id": "user-7HhTMy4xECaVKvl5MmEAfVUkRCS2",
+    "bake_factor": 0.862568177015591,
+    "scale": 0.7440238599999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_6"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.7440238599999999,
+  "ema_lambda_previous": 0.6343197999999999,
+  "epoch_index": 6,
+  "epoch_total_training_seconds": 9433.399893364869,
+  "improved": false,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.8979999999999999,
+    0.9285999999999999,
+    0.7490199999999998,
+    0.6233139999999998,
+    0.6343197999999999,
+    0.7440238599999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.45427641313998224,
+    "0.33": 0.49452500739863864,
+    "0.66": 0.4965966262207754,
+    "1.0": 0.5042912104172832
+  },
+  "lambda_star": 1.0,
+  "phase_durations_seconds": {
+    "persist": 0.1633564829826355,
+    "setup": 16.13104627095163,
+    "train": 5225.522257958073,
+    "validate": 4191.583232652862
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-14T23:26:26.210405+00:00",
+      "started_at": "2026-03-14T23:26:26.204439+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-14T23:26:26.204076+00:00",
+      "started_at": "2026-03-14T23:26:26.040708+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-14T20:49:28.934252+00:00",
+      "started_at": "2026-03-14T20:49:12.803189+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-14T22:16:34.456798+00:00",
+      "started_at": "2026-03-14T20:49:28.934552+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-14T23:26:26.040321+00:00",
+      "started_at": "2026-03-14T22:16:34.457109+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.7440238599999999,
+  "train_count": 7668,
+  "training_token_usage_epoch": {
+    "calls": 7668,
+    "input_tokens": 11900182,
+    "output_tokens": 64387,
+    "total_tokens": 11964569
+  },
+  "updated_at": "2026-03-14T23:26:26.210436+00:00",
+  "val_count": 3379,
+  "val_star": 0.5042912104172832
+}

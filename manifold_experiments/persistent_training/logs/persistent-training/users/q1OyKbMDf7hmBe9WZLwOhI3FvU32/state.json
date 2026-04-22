@@ -1,0 +1,77 @@
+{
+  "best_epoch": 3,
+  "best_lambda": 1.0,
+  "best_val_metric": 0.5454275534441805,
+  "checkpoint_meta": {
+    "bake_response": {
+      "adapter_id": "user-q1OyKbMDf7hmBe9WZLwOhI3FvU32",
+      "bake_factor": 1.0,
+      "scale": 1.0,
+      "updated_tensors": 112
+    },
+    "best": {
+      "response": {
+        "adapter_id": "user-q1OyKbMDf7hmBe9WZLwOhI3FvU32",
+        "checkpoint_bytes": 20226135,
+        "checkpoint_path": "/home/jacksigler/SN-personalization/lora_worker_checkpoints/user-q1OyKbMDf7hmBe9WZLwOhI3FvU32/best_epoch_3.pt",
+        "tag": "best_epoch_3"
+      },
+      "saved_at": "2026-03-13T06:06:43.260172+00:00",
+      "tag": "best_epoch_3"
+    },
+    "checkpoint_tags_written": [
+      "last_epoch_3",
+      "best_epoch_3"
+    ],
+    "ema_lambda": 1.0,
+    "lambda_history_tail": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "last": {
+      "response": {
+        "adapter_id": "user-q1OyKbMDf7hmBe9WZLwOhI3FvU32",
+        "checkpoint_bytes": 20226135,
+        "checkpoint_path": "/home/jacksigler/SN-personalization/lora_worker_checkpoints/user-q1OyKbMDf7hmBe9WZLwOhI3FvU32/last_epoch_3.pt",
+        "tag": "last_epoch_3"
+      },
+      "saved_at": "2026-03-13T06:06:43.096036+00:00",
+      "tag": "last_epoch_3"
+    },
+    "requested_deactivation_reason": "ema_stop",
+    "safe_bake_scale": 1.0,
+    "training_token_usage": {
+      "calls": 22926,
+      "input_tokens": 36142986,
+      "output_tokens": 185133,
+      "total_tokens": 36328119
+    },
+    "training_token_usage_epoch": {
+      "calls": 7642,
+      "input_tokens": 12047662,
+      "output_tokens": 61711,
+      "total_tokens": 12109373
+    },
+    "validation": {
+      "ema_converged": true,
+      "ema_lambda": 1.0,
+      "ema_lambda_previous": 1.0,
+      "epoch_index": 3,
+      "lambda_metrics": {
+        "0.0": 0.5341448931116389,
+        "0.33": 0.4937648456057007,
+        "0.66": 0.5299881235154394,
+        "1.0": 0.5454275534441805
+      },
+      "lambda_star": 1.0,
+      "safe_bake_scale": 1.0,
+      "val_star": 0.5454275534441805
+    }
+  },
+  "epochs_completed": 3,
+  "last_error": "ema_stop",
+  "status": "idle",
+  "updated_at": "2026-03-13T04:35:43.286828+00:00",
+  "user_id": "q1OyKbMDf7hmBe9WZLwOhI3FvU32"
+}

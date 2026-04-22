@@ -1,0 +1,5 @@
+$out_dir = 'build';
+$aux_dir = 'build';
+$emulate_aux = 1;
+$pdf_mode = 1;
+$bibtex_use = 2;

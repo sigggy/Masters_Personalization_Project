@@ -1,0 +1,77 @@
+{
+  "bake_response": {
+    "adapter_id": "user-Iua2KQvL6KYcfGLGNI6PVeGkseo1",
+    "bake_factor": 0.7175561302086408,
+    "scale": 0.5148868,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_5"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.5148868,
+  "ema_lambda_previous": 0.594124,
+  "epoch_index": 5,
+  "epoch_total_training_seconds": 15005.807651806157,
+  "improved": false,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.8979999999999999,
+    0.7275999999999999,
+    0.70732,
+    0.594124,
+    0.5148868
+  ],
+  "lambda_metrics": {
+    "0.0": 0.2693562741026402,
+    "0.33": 0.32601601898546423,
+    "0.66": 0.3200830614061109,
+    "1.0": 0.3162266389795313
+  },
+  "lambda_star": 0.33,
+  "phase_durations_seconds": {
+    "persist": 0.22854876099154353,
+    "setup": 22.19729937100783,
+    "train": 6639.813556408975,
+    "validate": 8343.568247265182
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-14T20:20:42.449149+00:00",
+      "started_at": "2026-03-14T20:20:42.442820+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-14T20:20:42.442600+00:00",
+      "started_at": "2026-03-14T20:20:42.214049+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-14T16:10:58.831383+00:00",
+      "started_at": "2026-03-14T16:10:36.634091+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-14T18:01:38.645163+00:00",
+      "started_at": "2026-03-14T16:10:58.831617+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-14T20:20:42.213814+00:00",
+      "started_at": "2026-03-14T18:01:38.645581+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.5148868,
+  "train_count": 7650,
+  "training_token_usage_epoch": {
+    "calls": 7650,
+    "input_tokens": 13490248,
+    "output_tokens": 101430,
+    "total_tokens": 13591678
+  },
+  "updated_at": "2026-03-14T20:20:42.449180+00:00",
+  "val_count": 3371,
+  "val_star": 0.32601601898546423
+}

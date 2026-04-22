@@ -1,0 +1,6 @@
+\begin{abstract}
+Personalization in large language models has primarily focused on text generation and preference alignment, rather than modeling how individuals make decisions. In this work, I study user-level downstream personalization as a decision prediction problem: given a user and a market context, can a model predict the user’s action?
+I use prediction markets from Manifold as a testbed, where user behavior is sequential, timestamped, and accompanied by reasoning signals such as comments and stake sizes. I compare four personalization strategies: random sampling baseline (RSB), LLM prompting baseline (LPB), per-user LoRA adapters, and an agent-based approach.
+My results show that the agent-based approach performs best, achieving $67\%$ accuracy compared to $48\%$ for per-user adapters. In addition, when accounting for both training and inference, the agent-based method uses approximately $10\times$ fewer tokens and is about $4\times$ faster.
+These findings suggest that while baking user-specific data directly into model parameters is appealing, stronger results can be achieved using a context-driven agent. This approach not only improves accuracy, but is also more efficient in both speed and token usage.
+\end{abstract}

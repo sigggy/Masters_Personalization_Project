@@ -1,0 +1,75 @@
+{
+  "bake_response": {
+    "adapter_id": "user-srFlJRuVlGa7SEJDM4cY9B5k4Lj2",
+    "bake_factor": 0.9091754506144565,
+    "scale": 0.8266,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_2",
+    "best_epoch_2"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.8266,
+  "ema_lambda_previous": 0.8979999999999999,
+  "epoch_index": 2,
+  "epoch_total_training_seconds": 15029.685372304637,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.8979999999999999,
+    0.8266
+  ],
+  "lambda_metrics": {
+    "0.0": 0.33809099018733274,
+    "0.33": 0.36574487065120426,
+    "0.66": 0.38834374070770145,
+    "1.0": 0.3511745465358311
+  },
+  "lambda_star": 0.66,
+  "phase_durations_seconds": {
+    "persist": 0.33613947266712785,
+    "setup": 17.477066930849105,
+    "train": 7265.168168708216,
+    "validate": 7746.703997192904
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T20:10:31.841449+00:00",
+      "started_at": "2026-03-12T20:10:31.834969+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T20:10:31.834633+00:00",
+      "started_at": "2026-03-12T20:10:31.498487+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T16:00:19.625242+00:00",
+      "started_at": "2026-03-12T16:00:02.148183+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T18:01:24.793735+00:00",
+      "started_at": "2026-03-12T16:00:19.625573+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T20:10:31.498095+00:00",
+      "started_at": "2026-03-12T18:01:24.794111+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.8266,
+  "train_count": 7631,
+  "training_token_usage_epoch": {
+    "calls": 7631,
+    "input_tokens": 16088247,
+    "output_tokens": 98588,
+    "total_tokens": 16186835
+  },
+  "updated_at": "2026-03-12T20:10:31.841482+00:00",
+  "val_count": 3363,
+  "val_star": 0.38834374070770145
+}

@@ -1,0 +1,74 @@
+{
+  "bake_response": {
+    "adapter_id": "user-rEHBdwqHM8fIdcrwBemaavsY6GQ2",
+    "bake_factor": 0.8938679992034617,
+    "scale": 0.7989999999999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_1",
+    "best_epoch_1"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.7989999999999999,
+  "ema_lambda_previous": 1.0,
+  "epoch_index": 1,
+  "epoch_total_training_seconds": 7878.181222978048,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.450288646568313,
+    "0.33": 0.45157152020525976,
+    "0.66": 0.44611930724823606,
+    "1.0": 0.4486850545221296
+  },
+  "lambda_star": 0.33,
+  "phase_durations_seconds": {
+    "persist": 0.3180298348888755,
+    "setup": 9.603879322297871,
+    "train": 3625.6322626629844,
+    "validate": 4242.627051157877
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T12:38:35.954440+00:00",
+      "started_at": "2026-03-12T12:38:35.948464+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T12:38:35.948137+00:00",
+      "started_at": "2026-03-12T12:38:35.630104+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T10:27:27.369779+00:00",
+      "started_at": "2026-03-12T10:27:17.765894+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T11:27:53.002256+00:00",
+      "started_at": "2026-03-12T10:27:27.370006+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T12:38:35.629846+00:00",
+      "started_at": "2026-03-12T11:27:53.002802+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.7989999999999999,
+  "train_count": 7077,
+  "training_token_usage_epoch": {
+    "calls": 7077,
+    "input_tokens": 11437464,
+    "output_tokens": 61389,
+    "total_tokens": 11498853
+  },
+  "updated_at": "2026-03-12T12:38:35.954478+00:00",
+  "val_count": 3118,
+  "val_star": 0.45157152020525976
+}

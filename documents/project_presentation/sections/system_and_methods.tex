@@ -1,0 +1,91 @@
+\section{System and Methods}
+
+\sectiontransition{System and Methods}{The experiment infrastructure and the four method families compared on the same personalization task.}
+
+
+\begin{frame}{RSB + LPB}
+    \large
+    \textbf{Random Sampling Baseline (RSB)}
+    \begin{itemize}
+        \item Simple statistical baseline that assigns uniform probability over all possible decisions ($\mathcal{Y}_i$)
+        \item For a given $b_i^{(u)}$, the expected accuracy is $\frac{1}{|\mathcal{Y}_i|}$
+    \end{itemize}
+
+    \vspace{0.75em}
+    \textbf{LLM Prompting Baseline (LPB)}
+    \begin{itemize}
+        \item Simple model baseline used to assess further upgrades. 
+        \item Model: \textbf{Gemini 3.1 Pro}
+        \item For a given $b_i^{(u)}$, LPB is given $(\mathcal{U}_i, \mathcal{C}_i)$ and asked to predict $\hat{y}_i$
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Per-User LoRA (PUL)}
+
+    \textbf{Training}
+    \begin{itemize}
+        \item Each user $u \in \mathcal{U}^{\star}$ is assigned a persistent LoRA adapter
+        \item Trained on $\mathcal{D}_{\text{train}}^{(u)}$ using retrieval-augmented prompts $(\mathcal{U}_i, \mathcal{C}_i)$
+        \item Loss is computed on the true outcome $y_i$
+        \item After each epoch, validation sweeps adapter scale $\lambda \in \{0.0, 0.33, 0.66, 1.0\}$ 
+        \item The chosen $\lambda$ controls how strongly the LoRA adapter is applied to the base
+        \item Early stopping when validation performance no longer improves
+    \end{itemize}
+
+    \vspace{0.75em}
+
+   
+    \textbf{Inference}
+    \begin{itemize}
+        \item Past bets and comments are embedded and retrieved by similarity to the current contract
+        \item Qwen2.5-7B + PEFT uses the trained adapter to predict $\hat{y}_i$ from $(\mathcal{U}_i, \mathcal{C}_i)$
+        \item No additional training cost at inference time
+    \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Agent-Based Method (ABM)}
+
+    \textbf{Inference (Tool-Based Context Construction)}
+    \begin{itemize}
+        \item The model issues tool calls to build $\mathcal{U}_i$ dynamically at prediction time
+        \item Available tools:
+        \begin{itemize}
+            \item Recent user bets (time-gated)
+            \item User statistics (aggregate behavior)
+            \item Semantically similar past bets
+            \item Semantically similar comments
+        \end{itemize}
+    \end{itemize}
+
+    \vspace{0.75em}
+
+    \textbf{Long-Range Memory (Context Compactor)}
+    \begin{itemize}
+        \item Past interactions are periodically compressed into a bounded text memory
+        \item Only \textit{future-safe} events are included to preserve temporal and contract isolation
+        \item This compact memory is injected into future $(\mathcal{U}_i, \mathcal{C}_i)$
+    \end{itemize}
+
+    \vspace{0.75em}
+
+    \textbf{Prediction}
+    \begin{itemize}
+        \item Given augmented $(\mathcal{U}_i, \mathcal{C}_i)$, the agent predicts $\hat{y}_i$
+    \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{System Architecture}
+    \centering
+    \includegraphics[height=0.9\textheight]{system.png}
+
+    \vspace{0.4em}
+\end{frame}
+
+
+
+

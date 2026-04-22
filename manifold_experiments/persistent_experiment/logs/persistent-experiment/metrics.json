@@ -1,0 +1,823 @@
+{
+  "completed_at": "2026-03-19T01:38:52.187556+00:00",
+  "failed_rounds": 465,
+  "failed_users": [],
+  "invalid_user_count": 0,
+  "invalid_users": {},
+  "method_invalid_choice_counts": {
+    "gemini_baseline": 0,
+    "llm_agent": 1,
+    "persistent_adapter": 65,
+    "random_baseline": 0
+  },
+  "methods": {
+    "gemini_baseline": {
+      "accuracy": 0.48362594052311,
+      "invalid_choice_count": 0,
+      "rounds": 27910,
+      "timing": {
+        "inference_seconds": 154010.340751
+      },
+      "tokens": {
+        "prompt_tokens": 17335362
+      },
+      "total_correct": 13498.0
+    },
+    "llm_agent": {
+      "accuracy": 0.6725904693658187,
+      "invalid_choice_count": 1,
+      "rounds": 27910,
+      "timing": {
+        "agent_seconds": 205397.463419,
+        "compactor_seconds": 23254.734313,
+        "total_seconds": 433014.502558
+      },
+      "tokens": {
+        "compactor_tokens": 6929250,
+        "tool_tokens": 94062292,
+        "total_tokens": 220356026
+      },
+      "total_correct": 18772.0
+    },
+    "persistent_adapter": {
+      "accuracy": 0.4891078466499463,
+      "invalid_choice_count": 65,
+      "rounds": 27910,
+      "timing": {
+        "inference_seconds": 16211.360834,
+        "total_seconds": 929850.035469,
+        "train_seconds": 913638.674635
+      },
+      "tokens": {
+        "inference_tokens": 45217123,
+        "total_tokens": 988922395,
+        "train_tokens": 943705272
+      },
+      "total_correct": 13651.0
+    },
+    "random_baseline": {
+      "accuracy": 0.40025301867710594,
+      "invalid_choice_count": 0,
+      "rounds": 27910,
+      "total_correct": 11171.061751278026
+    }
+  },
+  "per_user_accuracy": [
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_1",
+      "failed_rounds": 5,
+      "lambda_value": 1.0,
+      "rounds": 1845,
+      "scores": {
+        "gemini_baseline": 0.5842818428184282,
+        "llm_agent": 0.8964769647696477,
+        "persistent_adapter": 0.6710027100271003,
+        "random_baseline": 0.4966469044574955
+      },
+      "selected_epoch_index": 1,
+      "skipped_rounds": 0,
+      "test_ids_count": 1850,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 9979.985754
+        },
+        "llm_agent": {
+          "agent_seconds": 11351.5913,
+          "compactor_seconds": 1208.440641,
+          "total_seconds": 24402.992252
+        },
+        "persistent_adapter": {
+          "inference_seconds": 955.360072,
+          "total_seconds": 47431.544362,
+          "train_seconds": 46476.18429
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1073099
+        },
+        "llm_agent": {
+          "compactor_tokens": 438950,
+          "tool_tokens": 5121227,
+          "total_tokens": 12894631
+        },
+        "persistent_adapter": {
+          "inference_tokens": 3126016,
+          "total_tokens": 54438084,
+          "train_tokens": 51312068
+        }
+      },
+      "user_id": "4JuXgDx47xPagH5mcLDqLzUSN5g2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_2",
+      "failed_rounds": 1,
+      "lambda_value": 1.0,
+      "rounds": 1931,
+      "scores": {
+        "gemini_baseline": 0.39047125841532887,
+        "llm_agent": 0.6297255308130503,
+        "persistent_adapter": 0.4096323148627654,
+        "random_baseline": 0.35048306592289014
+      },
+      "selected_epoch_index": 2,
+      "skipped_rounds": 0,
+      "test_ids_count": 1932,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 10514.818871
+        },
+        "llm_agent": {
+          "agent_seconds": 13762.214306,
+          "compactor_seconds": 1258.659431,
+          "total_seconds": 28988.948597
+        },
+        "persistent_adapter": {
+          "inference_seconds": 1112.437603,
+          "total_seconds": 58231.859469,
+          "train_seconds": 57119.421865
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1459200
+        },
+        "llm_agent": {
+          "compactor_tokens": 366820,
+          "tool_tokens": 6909877,
+          "total_tokens": 15911480
+        },
+        "persistent_adapter": {
+          "inference_tokens": 3301699,
+          "total_tokens": 70669944,
+          "train_tokens": 67368245
+        }
+      },
+      "user_id": "BgCeVUcOzkexeJpSPRNomWQaQaD3"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_3",
+      "failed_rounds": 16,
+      "lambda_value": 1.0,
+      "rounds": 1855,
+      "scores": {
+        "gemini_baseline": 0.3288409703504043,
+        "llm_agent": 0.5024258760107817,
+        "persistent_adapter": 0.3876010781671159,
+        "random_baseline": 0.2900032370456506
+      },
+      "selected_epoch_index": 3,
+      "skipped_rounds": 0,
+      "test_ids_count": 1871,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 9502.56619
+        },
+        "llm_agent": {
+          "agent_seconds": 13907.757096,
+          "compactor_seconds": 1665.810855,
+          "total_seconds": 29268.240915
+        },
+        "persistent_adapter": {
+          "inference_seconds": 1107.698045,
+          "total_seconds": 29912.653241,
+          "train_seconds": 28804.955196
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1084686
+        },
+        "llm_agent": {
+          "compactor_tokens": 477171,
+          "tool_tokens": 6586522,
+          "total_tokens": 15322388
+        },
+        "persistent_adapter": {
+          "inference_tokens": 2282199,
+          "total_tokens": 28201338,
+          "train_tokens": 25919139
+        }
+      },
+      "user_id": "7zrgCUnRxNec0U45P15f05GVjCB2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_5",
+      "failed_rounds": 3,
+      "lambda_value": 1.0,
+      "rounds": 1947,
+      "scores": {
+        "gemini_baseline": 0.470467385721623,
+        "llm_agent": 0.7971237801746276,
+        "persistent_adapter": 0.47919876733436056,
+        "random_baseline": 0.5
+      },
+      "selected_epoch_index": 5,
+      "skipped_rounds": 0,
+      "test_ids_count": 1950,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 10631.530575
+        },
+        "llm_agent": {
+          "agent_seconds": 12556.802864,
+          "compactor_seconds": 56.453114,
+          "total_seconds": 30690.910245
+        },
+        "persistent_adapter": {
+          "inference_seconds": 1127.234509,
+          "total_seconds": 89651.146009,
+          "train_seconds": 88523.911501
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 879019
+        },
+        "llm_agent": {
+          "compactor_tokens": 20619,
+          "tool_tokens": 3847310,
+          "total_tokens": 11512059
+        },
+        "persistent_adapter": {
+          "inference_tokens": 3041968,
+          "total_tokens": 98758520,
+          "train_tokens": 95716552
+        }
+      },
+      "user_id": "7HhTMy4xECaVKvl5MmEAfVUkRCS2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_4",
+      "failed_rounds": 30,
+      "lambda_value": 1.0,
+      "rounds": 1859,
+      "scores": {
+        "gemini_baseline": 0.6067778375470683,
+        "llm_agent": 0.8020441097364174,
+        "persistent_adapter": 0.6008606777837547,
+        "random_baseline": 0.43689558508783377
+      },
+      "selected_epoch_index": 4,
+      "skipped_rounds": 0,
+      "test_ids_count": 1889,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 10021.013046
+        },
+        "llm_agent": {
+          "agent_seconds": 11566.722464,
+          "compactor_seconds": 1449.054046,
+          "total_seconds": 24833.401007
+        },
+        "persistent_adapter": {
+          "inference_seconds": 1175.050907,
+          "total_seconds": 88740.081621,
+          "train_seconds": 87565.030714
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1095024
+        },
+        "llm_agent": {
+          "compactor_tokens": 424700,
+          "tool_tokens": 5663361,
+          "total_tokens": 13520236
+        },
+        "persistent_adapter": {
+          "inference_tokens": 3548702,
+          "total_tokens": 85512871,
+          "train_tokens": 81964169
+        }
+      },
+      "user_id": "EJQOCF3MfLTFYbhiKncrNefQDBz1"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_4",
+      "failed_rounds": 17,
+      "lambda_value": 1.0,
+      "rounds": 1860,
+      "scores": {
+        "gemini_baseline": 0.5290322580645161,
+        "llm_agent": 0.8806451612903226,
+        "persistent_adapter": 0.589247311827957,
+        "random_baseline": 0.4584960876387021
+      },
+      "selected_epoch_index": 4,
+      "skipped_rounds": 0,
+      "test_ids_count": 1877,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 8034.792083
+        },
+        "llm_agent": {
+          "agent_seconds": 11175.379653,
+          "compactor_seconds": 2365.65257,
+          "total_seconds": 24604.26491
+        },
+        "persistent_adapter": {
+          "inference_seconds": 995.67501,
+          "total_seconds": 92967.239846,
+          "train_seconds": 91971.564836
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1082652
+        },
+        "llm_agent": {
+          "compactor_tokens": 874469,
+          "tool_tokens": 5872738,
+          "total_tokens": 14804034
+        },
+        "persistent_adapter": {
+          "inference_tokens": 3127346,
+          "total_tokens": 75504840,
+          "train_tokens": 72377494
+        }
+      },
+      "user_id": "OEbsAczmbBc4Sl1bacYZNPJLLLc2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_1",
+      "failed_rounds": 0,
+      "lambda_value": 1.0,
+      "rounds": 5,
+      "scores": {
+        "gemini_baseline": 0.6,
+        "llm_agent": 1.0,
+        "persistent_adapter": 0.0,
+        "random_baseline": 0.2857142857142857
+      },
+      "selected_epoch_index": 1,
+      "skipped_rounds": 0,
+      "test_ids_count": 5,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 38.790716
+        },
+        "llm_agent": {
+          "agent_seconds": 34.223832,
+          "compactor_seconds": 22.638289,
+          "total_seconds": 87.790993
+        },
+        "persistent_adapter": {
+          "inference_seconds": 3.40053,
+          "total_seconds": 151.749569,
+          "train_seconds": 148.349039
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 4486
+        },
+        "llm_agent": {
+          "compactor_tokens": 11767,
+          "tool_tokens": 13664,
+          "total_tokens": 43117
+        },
+        "persistent_adapter": {
+          "inference_tokens": 12861,
+          "total_tokens": 127941,
+          "train_tokens": 115080
+        }
+      },
+      "user_id": "gIQ6gmJBOacQH0JkEUDGXVCKMXu2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_3",
+      "failed_rounds": 47,
+      "lambda_value": 1.0,
+      "rounds": 1844,
+      "scores": {
+        "gemini_baseline": 0.4175704989154013,
+        "llm_agent": 0.559652928416486,
+        "persistent_adapter": 0.44143167028199565,
+        "random_baseline": 0.34684184101397136
+      },
+      "selected_epoch_index": 3,
+      "skipped_rounds": 0,
+      "test_ids_count": 1891,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 10686.789641
+        },
+        "llm_agent": {
+          "agent_seconds": 12866.614124,
+          "compactor_seconds": 2065.371786,
+          "total_seconds": 27308.507648
+        },
+        "persistent_adapter": {
+          "inference_seconds": 1099.790564,
+          "total_seconds": 39633.447598,
+          "train_seconds": 38533.657033
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1193708
+        },
+        "llm_agent": {
+          "compactor_tokens": 600663,
+          "tool_tokens": 6182106,
+          "total_tokens": 14330594
+        },
+        "persistent_adapter": {
+          "inference_tokens": 2829713,
+          "total_tokens": 37195925,
+          "train_tokens": 34366212
+        }
+      },
+      "user_id": "JlVpsgzLsbOUT4pajswVMr0ZzmM2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_4",
+      "failed_rounds": 77,
+      "lambda_value": 1.0,
+      "rounds": 1869,
+      "scores": {
+        "gemini_baseline": 0.4168004280363831,
+        "llm_agent": 0.48314606741573035,
+        "persistent_adapter": 0.31674692348849653,
+        "random_baseline": 0.24817046097084636
+      },
+      "selected_epoch_index": 4,
+      "skipped_rounds": 0,
+      "test_ids_count": 1946,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 11644.349985
+        },
+        "llm_agent": {
+          "agent_seconds": 14902.232967,
+          "compactor_seconds": 971.651963,
+          "total_seconds": 29902.665404
+        },
+        "persistent_adapter": {
+          "inference_seconds": 1360.003114,
+          "total_seconds": 104965.246548,
+          "train_seconds": 103605.243434
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1483430
+        },
+        "llm_agent": {
+          "compactor_tokens": 305434,
+          "tool_tokens": 7537088,
+          "total_tokens": 16404442
+        },
+        "persistent_adapter": {
+          "inference_tokens": 3866993,
+          "total_tokens": 99008739,
+          "train_tokens": 95141746
+        }
+      },
+      "user_id": "Iua2KQvL6KYcfGLGNI6PVeGkseo1"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_1",
+      "failed_rounds": 2,
+      "lambda_value": 1.0,
+      "rounds": 1796,
+      "scores": {
+        "gemini_baseline": 0.5395322939866369,
+        "llm_agent": 0.7143652561247216,
+        "persistent_adapter": 0.4510022271714922,
+        "random_baseline": 0.4196298191979406
+      },
+      "selected_epoch_index": 1,
+      "skipped_rounds": 0,
+      "test_ids_count": 1798,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 12232.452478
+        },
+        "llm_agent": {
+          "agent_seconds": 17256.378653,
+          "compactor_seconds": 983.512034,
+          "total_seconds": 34066.27485
+        },
+        "persistent_adapter": {
+          "inference_seconds": 968.37267,
+          "total_seconds": 35696.868833,
+          "train_seconds": 34728.496163
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1176400
+        },
+        "llm_agent": {
+          "compactor_tokens": 344316,
+          "tool_tokens": 7240457,
+          "total_tokens": 15607353
+        },
+        "persistent_adapter": {
+          "inference_tokens": 3034421,
+          "total_tokens": 39239483,
+          "train_tokens": 36205062
+        }
+      },
+      "user_id": "X7eEaQER2RauGtssmqMAv5PbFln2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_3",
+      "failed_rounds": 127,
+      "lambda_value": 1.0,
+      "rounds": 1817,
+      "scores": {
+        "gemini_baseline": 0.5910842047330765,
+        "llm_agent": 0.7561915244909191,
+        "persistent_adapter": 0.457347275729224,
+        "random_baseline": 0.4533308466742727
+      },
+      "selected_epoch_index": 3,
+      "skipped_rounds": 0,
+      "test_ids_count": 1944,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 10147.335584
+        },
+        "llm_agent": {
+          "agent_seconds": 15679.285457,
+          "compactor_seconds": 1419.037897,
+          "total_seconds": 32213.156263
+        },
+        "persistent_adapter": {
+          "inference_seconds": 964.342372,
+          "total_seconds": 35536.993815,
+          "train_seconds": 34572.651443
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 894661
+        },
+        "llm_agent": {
+          "compactor_tokens": 462276,
+          "tool_tokens": 6468648,
+          "total_tokens": 14732771
+        },
+        "persistent_adapter": {
+          "inference_tokens": 2606729,
+          "total_tokens": 38934848,
+          "train_tokens": 36328119
+        }
+      },
+      "user_id": "q1OyKbMDf7hmBe9WZLwOhI3FvU32"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_1",
+      "failed_rounds": 4,
+      "lambda_value": 1.0,
+      "rounds": 1797,
+      "scores": {
+        "gemini_baseline": 0.4991652754590985,
+        "llm_agent": 0.3850862548692265,
+        "persistent_adapter": 0.5008347245409015,
+        "random_baseline": 0.5
+      },
+      "selected_epoch_index": 1,
+      "skipped_rounds": 0,
+      "test_ids_count": 1801,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 10689.626749
+        },
+        "llm_agent": {
+          "agent_seconds": 18548.792071,
+          "compactor_seconds": 3198.248686,
+          "total_seconds": 35827.811269
+        },
+        "persistent_adapter": {
+          "inference_seconds": 878.226661,
+          "total_seconds": 31660.376732,
+          "train_seconds": 30782.150072
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 946485
+        },
+        "llm_agent": {
+          "compactor_tokens": 726686,
+          "tool_tokens": 6968178,
+          "total_tokens": 15274245
+        },
+        "persistent_adapter": {
+          "inference_tokens": 2383267,
+          "total_tokens": 48378679,
+          "train_tokens": 45995412
+        }
+      },
+      "user_id": "rEHBdwqHM8fIdcrwBemaavsY6GQ2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_3",
+      "failed_rounds": 54,
+      "lambda_value": 1.0,
+      "rounds": 1875,
+      "scores": {
+        "gemini_baseline": 0.38826666666666665,
+        "llm_agent": 0.5301333333333333,
+        "persistent_adapter": 0.3237333333333333,
+        "random_baseline": 0.26752096574363066
+      },
+      "selected_epoch_index": 3,
+      "skipped_rounds": 0,
+      "test_ids_count": 1929,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 9962.977753
+        },
+        "llm_agent": {
+          "agent_seconds": 15910.185916,
+          "compactor_seconds": 463.003857,
+          "total_seconds": 32140.931653
+        },
+        "persistent_adapter": {
+          "inference_seconds": 1082.653436,
+          "total_seconds": 57147.900958,
+          "train_seconds": 56065.247521
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1027787
+        },
+        "llm_agent": {
+          "compactor_tokens": 154203,
+          "tool_tokens": 6198531,
+          "total_tokens": 14241091
+        },
+        "persistent_adapter": {
+          "inference_tokens": 2709682,
+          "total_tokens": 79802590,
+          "train_tokens": 77092908
+        }
+      },
+      "user_id": "sbeStmGsSKehLyVHwZDUTcAXtme2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_2",
+      "failed_rounds": 45,
+      "lambda_value": 1.0,
+      "rounds": 1896,
+      "scores": {
+        "gemini_baseline": 0.3829113924050633,
+        "llm_agent": 0.5738396624472574,
+        "persistent_adapter": 0.41561181434599154,
+        "random_baseline": 0.331742002296633
+      },
+      "selected_epoch_index": 2,
+      "skipped_rounds": 0,
+      "test_ids_count": 1941,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 12061.931097
+        },
+        "llm_agent": {
+          "agent_seconds": 12882.715371,
+          "compactor_seconds": 1765.353864,
+          "total_seconds": 27721.722581
+        },
+        "persistent_adapter": {
+          "inference_seconds": 1434.239634,
+          "total_seconds": 75820.0839,
+          "train_seconds": 74385.844265
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1757283
+        },
+        "llm_agent": {
+          "compactor_tokens": 467629,
+          "tool_tokens": 7523932,
+          "total_tokens": 16912648
+        },
+        "persistent_adapter": {
+          "inference_tokens": 3636699,
+          "total_tokens": 84570874,
+          "train_tokens": 80934175
+        }
+      },
+      "user_id": "srFlJRuVlGa7SEJDM4cY9B5k4Lj2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_3",
+      "failed_rounds": 37,
+      "lambda_value": 1.0,
+      "rounds": 1864,
+      "scores": {
+        "gemini_baseline": 0.5359442060085837,
+        "llm_agent": 0.7414163090128756,
+        "persistent_adapter": 0.5783261802575107,
+        "random_baseline": 0.4635728724444087
+      },
+      "selected_epoch_index": 3,
+      "skipped_rounds": 0,
+      "test_ids_count": 1901,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 8319.624988
+        },
+        "llm_agent": {
+          "agent_seconds": 11837.39376,
+          "compactor_seconds": 1866.686413,
+          "total_seconds": 26165.083603
+        },
+        "persistent_adapter": {
+          "inference_seconds": 939.511453,
+          "total_seconds": 61828.877669,
+          "train_seconds": 60889.366215
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1002173
+        },
+        "llm_agent": {
+          "compactor_tokens": 498981,
+          "tool_tokens": 6181903,
+          "total_tokens": 14669030
+        },
+        "persistent_adapter": {
+          "inference_tokens": 2558711,
+          "total_tokens": 65552975,
+          "train_tokens": 62994264
+        }
+      },
+      "user_id": "uIA81X2m3aVLEl1DqDBJfR1nJ0n2"
+    },
+    {
+      "checkpoint_selection_reason": "baked",
+      "checkpoint_tag": "best_epoch_4",
+      "failed_rounds": 0,
+      "lambda_value": 1.0,
+      "rounds": 1850,
+      "scores": {
+        "gemini_baseline": 0.5854054054054054,
+        "llm_agent": 0.8302702702702702,
+        "persistent_adapter": 0.7227027027027026,
+        "random_baseline": 0.4465624264817799
+      },
+      "selected_epoch_index": 4,
+      "skipped_rounds": 0,
+      "test_ids_count": 1850,
+      "timing": {
+        "gemini_baseline": {
+          "inference_seconds": 9541.755241
+        },
+        "llm_agent": {
+          "agent_seconds": 11159.173585,
+          "compactor_seconds": 2495.158867,
+          "total_seconds": 24791.800368
+        },
+        "persistent_adapter": {
+          "inference_seconds": 1007.364254,
+          "total_seconds": 80473.965302,
+          "train_seconds": 79466.601048
+        }
+      },
+      "tokens": {
+        "gemini_baseline": {
+          "prompt_tokens": 1175269
+        },
+        "llm_agent": {
+          "compactor_tokens": 754566,
+          "tool_tokens": 5746750,
+          "total_tokens": 14175907
+        },
+        "persistent_adapter": {
+          "inference_tokens": 3150117,
+          "total_tokens": 83024744,
+          "train_tokens": 79874627
+        }
+      },
+      "user_id": "zgCIqq8AmRUYVu6AdQ9vVEJN8On1"
+    }
+  ],
+  "requested_user_count": 16,
+  "total_rounds": 27910,
+  "total_skipped_rounds": 0,
+  "users_with_rounds": 16
+}

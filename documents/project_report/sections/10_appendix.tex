@@ -1,0 +1,308 @@
+\section{Method Details}
+\label{app:method-details}
+
+\subsection{LLM Prompting Baseline (LPB)}
+
+\subsubsection{LPB Prompt}
+\label{app:lpb-prompt}
+
+The LLM Prompting Baseline (LPB) uses the following baseline prompt template, with the JSON placeholders populated at runtime from the user profile, contract metadata, and allowed answer choices.
+
+\begin{small}
+\begin{verbatim}
+You are modeling a specific user on a prediction market. Your task is to predict the single outcome this user is most likely to choose on the current contract.
+
+You must output exactly one JSON object predicting which answer choice this user would select.
+
+Rules:
+1. Use ONLY the provided user context and contract context.
+2. You MUST select exactly one answer from the allowed choices.
+3. Your entire output MUST be a single JSON object with ONE key.
+4. Do NOT add text, explanations, Markdown, or extra keys.
+5. The value MUST match exactly one of the allowed answer choices (uppercase).
+
+Required output format (match EXACTLY):
+{"predicted_outcome": "<ONE ALLOWED CHOICE>"}
+
+User Context:
+{user_profile_json}
+
+Contract Context:
+{contract_json}
+
+Question:
+{contract_question}
+
+Allowed Answer Choices (uppercase):
+{answer_choices_json}
+
+Reminder — final output MUST be exactly:
+{"predicted_outcome": "<ONE ALLOWED CHOICE>"}
+\end{verbatim}
+\end{small}
+
+\subsubsection{LPB Hyperparameters}
+\label{app:lpb-hype}
+
+
+The LPB uses a Gemini-backed client with the following active settings:
+
+\begin{itemize}
+    \item \textbf{model:} \texttt{gemini-3-pro-preview}
+    \item \textbf{base\_url:} \path{https://generativelanguage.googleapis.com/v1beta}
+    \item \textbf{temperature:} \texttt{0.7}
+    \item \textbf{max\_generation\_attempts:} \texttt{3}
+    \item \textbf{max\_output\_tokens:} \texttt{None}
+    \item \textbf{request\_timeout\_s:} \texttt{60}
+    \item \textbf{est\_chars\_per\_token:} \texttt{4}
+\end{itemize}
+
+\subsection{Per-User Adapter}
+
+\subsubsection{Adapter Prompt}
+\label{app:adapter-prompt}
+
+The adapter uses the following retrieval-augmented prompt template, with the JSON placeholders populated at runtime from the user profile, retrieved history, contract metadata, and allowed answer choices.
+
+\begin{small}
+\begin{verbatim}
+You are modeling a specific user on a prediction market. Your task is to predict the single outcome this user is most likely to choose on the current contract.
+
+You must output exactly one JSON object predicting which answer choice this user would select.
+
+Rules:
+1. Use ONLY the provided user context, history context, and contract context.
+2. You MUST select exactly one answer from the allowed choices.
+3. Your entire output MUST be a single JSON object with ONE key.
+4. Do NOT add text, explanations, Markdown, or extra keys.
+5. The value MUST match exactly one of the allowed answer choices (uppercase).
+
+Required output format (match EXACTLY):
+{"predicted_outcome": "<ONE ALLOWED CHOICE>"}
+
+User Context:
+{user_profile_json}
+
+Relevant User History (bets and comments):
+{history_context_json}
+
+Contract Context:
+{contract_json}
+
+Question:
+{contract_question}
+
+Allowed Answer Choices (uppercase):
+{answer_choices_json}
+
+Reminder — final output MUST be exactly:
+{"predicted_outcome": "<ONE ALLOWED CHOICE>"}
+\end{verbatim}
+\end{small}
+
+\subsubsection{Adapter Hyperparameters}
+\label{app:adapter-hype}
+
+The persistent-experiment adapter was evaluated with the following worker configuration:
+
+\begin{itemize}
+    \item \textbf{base model:} \texttt{Qwen/Qwen2.5-7B-Instruct}
+    \item \textbf{adapter rank $r$:} \texttt{16}
+    \item \textbf{adapter scaling $\alpha$:} \texttt{16}
+    \item \textbf{LoRA dropout:} \texttt{0.2}
+    \item \textbf{target modules:} \texttt{q\_proj, v\_proj}
+    \item \textbf{training dtype:} \texttt{bfloat16}
+    \item \textbf{learning rate:} \texttt{5e-5}
+    \item \textbf{training prompt mode:} retrieval-augmented (\texttt{rag})
+    \item \textbf{retrieval top-$k$:} \texttt{5}
+    \item \textbf{total context token budget:} \texttt{3400}
+    \item \textbf{maximum comment characters per retrieved event:} \texttt{900}
+    \item \textbf{train / validation / test split ratios:} \texttt{0.59 / 0.26 / 0.15}
+    \item \textbf{lambda during training:} \texttt{1.0}
+    \item \textbf{lambda during evaluation:} \texttt{1.0}
+    \item \textbf{sampling enabled:} \texttt{true}
+    \item \textbf{generation temperature:} \texttt{0.7}
+    \item \textbf{generation top-$p$:} \texttt{0.9}
+    \item \textbf{maximum new tokens:} \texttt{256}
+
+\end{itemize}
+
+\subsection{Agent-Based Method (ABM)}
+
+\subsubsection{ABM Prompt}
+\label{app:abm-prompt}
+
+The ABM uses a two-stage prompt. During exploration, the model may call a constrained set of tools to gather more context. When the tool or step budget is exhausted, the runner switches to a final-answer prompt that only allows the \texttt{submit\_prediction} tool. The placeholders are populated at runtime from the user profile, contract metadata, allowed answer choices, compacted bet/comment memory, and the tool results accumulated so far.
+
+\textbf{Exploration prompt}
+
+\begin{small}
+\begin{verbatim}
+You are an agent that predicts which outcome a specific user would choose on this contract.
+
+You may request tool calls to gather more context. Use ONLY the tools listed below.
+Time gating is handled internally; do not provide absolute timestamps.
+Recency should be controlled only by limit/top_k, not by time-window parameters.
+When you are ready to answer, call `submit_prediction` with the predicted outcome.
+
+Available Tools:
+- list_user_bets_recent(limit<=15)  # current user only
+- get_user_bet_stats()  # current user only
+- search_user_bet_embeddings(query_text, top_k<=15, filters? contract_id only)  # current user only
+- search_contract_comment_embeddings(contract_id, query_text, top_k<=15)
+- submit_prediction(predicted_outcome)  # Use only when ready to answer.
+
+Tool call format (exact JSON):
+{"tool_call": {"name": "<TOOL_NAME>", "arguments": "<JSON STRING>"}}
+
+User Context:
+{user_profile_json}
+
+Contract Context:
+{contract_json}
+
+Question:
+{contract_question}
+
+Allowed Answer Choices (uppercase):
+{answer_choices_json}
+
+Compacted User Memory (Bets):
+{compacted_bets_memory}
+
+Compacted User Memory (Comments):
+{compacted_comments_memory}
+
+Context Gathered So Far:
+<<CONTEXT_SO_FAR>>
+\end{verbatim}
+\end{small}
+
+\textbf{Final-answer prompt}
+
+\begin{small}
+\begin{verbatim}
+You are an agent that predicts which outcome a specific user would choose on this contract.
+
+You must answer by calling `submit_prediction`. No other tool calls are allowed.
+
+User Context:
+{user_profile_json}
+
+Contract Context:
+{contract_json}
+
+Question:
+{contract_question}
+
+Allowed Answer Choices (uppercase):
+{answer_choices_json}
+
+Compacted User Memory (Bets):
+{compacted_bets_memory}
+
+Compacted User Memory (Comments):
+{compacted_comments_memory}
+
+Context Gathered So Far:
+<<CONTEXT_SO_FAR>>
+
+Return ONLY this JSON (exact format):
+{"tool_call": {"name": "submit_prediction", "arguments": "{\"predicted_outcome\": \"<ONE ALLOWED CHOICE>\"}"}}
+\end{verbatim}
+\end{small}
+
+\subsubsection{ABM Compactor Prompts}
+\label{app:abm-compactor-prompts}
+
+The ABM uses two internal compaction prompts, one for bets and one for comments. These prompts are not shown to the model during tool use; they are used only by the compactor when it compresses future-safe event buffers into bounded bet-memory and comment-memory text blocks.
+
+\textbf{Bet compaction prompt}
+
+\begin{small}
+\begin{verbatim}
+You are maintaining a compact behavioral memory of a user's betting history on a prediction market platform.
+This memory will be injected into future prompts to help predict how the user will bet on new contracts.
+
+Your task: merge the existing memory with new bet events into a single updated memory block.
+
+Focus on preserving:
+- Recurring topics, markets, or contract types the user bets on
+- Directional tendencies (does the user tend to bet YES/NO, favor underdogs, follow consensus?)
+- Bet sizing patterns if meaningful (large vs small amounts)
+- Any notable individual bets worth remembering (unusual size, strong conviction)
+
+Rules:
+1. Use only facts from the input - never invent details.
+2. Be concise. Prefer patterns over exhaustive lists.
+3. Output must not exceed {max_chars} characters.
+4. Return plain text only - no JSON, no markdown, no headers.
+5. If current_memory is empty, summarize only the new events.
+
+Current memory:
+{current_memory}
+
+New bet events:
+{events}
+\end{verbatim}
+\end{small}
+
+\textbf{Comment compaction prompt}
+
+\begin{small}
+\begin{verbatim}
+You are maintaining a compact behavioral memory of a user's comment history on a prediction market platform.
+This memory will be injected into future prompts to help predict how the user will bet on new contracts.
+
+Your task: merge the existing memory with new comment events into a single updated memory block.
+
+Focus on preserving:
+- Topics and domains the user engages with most
+- The user's reasoning style (data-driven, intuitive, contrarian, deferential to experts?)
+- Confidence and tone patterns (hedged vs assertive, how often they update views)
+- Any specific strong opinions or domain expertise that appears repeatedly
+
+Rules:
+1. Use only facts from the input - never invent details.
+2. Be concise. Prefer patterns and characterizations over quoting comments verbatim.
+3. Output must not exceed {max_chars} characters.
+4. Return plain text only - no JSON, no markdown, no headers.
+5. If current_memory is empty, summarize only the new events.
+
+Current memory:
+{current_memory}
+
+New comment events:
+{events}
+\end{verbatim}
+\end{small}
+
+\subsubsection{ABM Configuration}
+\label{app:abm-config}
+
+The persistent-experiment ABM was evaluated with the following active agent and compactor settings:
+
+\begin{itemize}
+    \item \textbf{agent model:} \texttt{gemini-3-pro-preview}
+    \item \textbf{base\_url:} \path{https://generativelanguage.googleapis.com/v1beta}
+    \item \textbf{temperature:} \texttt{0.7}
+    \item \textbf{max\_output\_tokens:} \texttt{7000}
+    \item \textbf{request\_timeout\_s:} \texttt{60}
+    \item \textbf{max\_steps:} \texttt{4}
+    \item \textbf{max\_tool\_calls:} \texttt{2}
+    \item \textbf{max\_context\_chars:} \texttt{8000}
+    \item \textbf{tool limits:} recent-bet listing \texttt{limit <= 15}; embedding search \texttt{top\_k <= 15}
+    \item \textbf{compactor checkout cadence:} every \texttt{5} steps over batches of \texttt{256} contracts
+    \item \textbf{comment fetch limit per refresh:} \texttt{500}
+    \item \textbf{compaction thresholds:} bets after \texttt{7} events; comments after \texttt{5} events or \texttt{1500} chars
+    \item \textbf{per-event truncation:} bets/question text \texttt{400} chars; comments \texttt{600} chars
+    \item \textbf{compacted memory budgets:} bets \texttt{4000} chars; comments \texttt{6000} chars
+\end{itemize}
+
+\section{Additional Resource Tradeoffs}
+\label{app:resource-tradeoffs}
+
+
+\reportfigure[0.75\linewidth]{persistent_total_timing.png}{Measured total wall-clock time by method, including compactor time, tool-cycle time, and remaining loop overhead for the ABM stack.}{method-timing}
+
+\reportfigure[0.75\linewidth]{persistent_total_tokens.png}{Measured total token usage by method, including compactor tokens, tool-call tokens, and remaining model tokens for the ABM stack.}{method-tokens}

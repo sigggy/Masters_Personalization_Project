@@ -1,0 +1,74 @@
+{
+  "bake_response": {
+    "adapter_id": "user-rEHBdwqHM8fIdcrwBemaavsY6GQ2",
+    "bake_factor": 0.7478636239315293,
+    "scale": 0.5592999999999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_2"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.5592999999999999,
+  "ema_lambda_previous": 0.7989999999999999,
+  "epoch_index": 2,
+  "epoch_total_training_seconds": 7506.753924791701,
+  "improved": false,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999,
+    0.5592999999999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.450288646568313,
+    "0.33": 0.4477228992944195,
+    "0.66": 0.4480436177036562,
+    "1.0": 0.44515715202052597
+  },
+  "lambda_star": 0.0,
+  "phase_durations_seconds": {
+    "persist": 0.1700951661914587,
+    "setup": 14.625130456872284,
+    "train": 3364.2868193998,
+    "validate": 4127.671879768837
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-13T01:11:49.400804+00:00",
+      "started_at": "2026-03-13T01:11:49.394861+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-13T01:11:49.394552+00:00",
+      "started_at": "2026-03-13T01:11:49.224451+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T23:06:57.264679+00:00",
+      "started_at": "2026-03-12T23:06:42.639550+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-13T00:03:01.551828+00:00",
+      "started_at": "2026-03-12T23:06:57.265017+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-13T01:11:49.224095+00:00",
+      "started_at": "2026-03-13T00:03:01.552224+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.5592999999999999,
+  "train_count": 7077,
+  "training_token_usage_epoch": {
+    "calls": 7077,
+    "input_tokens": 11437464,
+    "output_tokens": 61389,
+    "total_tokens": 11498853
+  },
+  "updated_at": "2026-03-13T01:11:49.400834+00:00",
+  "val_count": 3118,
+  "val_star": 0.450288646568313
+}

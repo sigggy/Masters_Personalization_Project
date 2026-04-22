@@ -1,0 +1,157 @@
+\section{Results}
+
+\sectiontransition{Results}{The main accuracy comparison, resource tradeoffs, and the evidence for when agentic retrieval outperforms per-user adaptation.}
+
+\begin{frame}{Long Horizon Expierment}
+    \begin{itemize}
+        \item Fixed strongest-user cohort $\mathcal{U}^\star$: 16 users, 794K bets, 56K comments
+        \item For each strong user decision round $b_i^{(u)} \in \mathcal{D}_{\text{test}}^{(u)}$, we record $\hat{y} = y_i$ for all methods 
+    \end{itemize}
+
+    \vspace{1.0em}
+
+
+    \begin{block}{Experiment Summary}
+    \begin{itemize}
+        \item PUL adapter training time: $\sim$250 hours
+        \item Total runtime (excluding PUL training): $\sim$170 hours
+        \item Rounds evaluated: 27,910
+        \item Successful rounds: 98.3\% (465 failures)
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+
+\begin{frame}{Training Diagnostics: Most Users Peak Early}
+    \small
+
+    \begin{center}
+        \includegraphics[height=0.98\textheight,keepaspectratio]{persistent_training_horizon.png}
+    \end{center}
+
+\end{frame}
+
+\begin{frame}{Validation Selection Transfers to Experiment Time}
+    \small
+    \begin{columns}[T,onlytextwidth]
+        \column{0.60\textwidth}
+        \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{persistent_training_val_vs_exp.png}
+
+        \column{0.36\textwidth}
+        \begin{itemize}
+            \item Best validation score and final experiment score have Pearson correlation $r = 0.836$.
+            \item Average experiment accuracy is only 0.053 lower than the best validation score.
+            \item No user prefers $\lambda = 0$, so every analyzable user benefits from some non-zero adaptation.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Headline Result: The Agent-Based Method Wins}
+    \small
+    \begin{columns}[T,onlytextwidth]
+        \column{0.60\textwidth}
+        \includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{total_accuracy.png}
+
+        \column{0.36\textwidth}
+        \begin{block}{Overall Accuracy}
+            \begin{itemize}
+                \item ABM: 67.3\%
+                \item PUL: 48.9\%
+                \item LPB: 48.4\%
+                \item RSB: 40.0\%
+            \end{itemize}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.2em}
+    \takeaway{ABM beats PUL by 18.4 points. PUL (Qwen 2.5-7B + retrieval) narrowly outperforms LPB with Gemini Pro.}
+\end{frame}
+
+\begin{frame}{Resource Tradeoffs Under Full Experiment Accounting}
+    \small
+    \begin{columns}[T,onlytextwidth]
+        \column{0.49\textwidth}
+        \includegraphics[width=\linewidth,height=0.52\textheight,keepaspectratio]{persistent_total_timing.png}
+
+        \column{0.49\textwidth}
+        \includegraphics[width=\linewidth,height=0.52\textheight,keepaspectratio]{persistent_total_tokens.png}
+    \end{columns}
+
+    \vspace{0.2em}
+    \begin{itemize}
+        \item When training is included, PUL uses \textbf{$\sim$2.2x more wall-clock time} and \textbf{$\sim$4.50x more tokens} than the ABM.
+        \item Most of that excess cost comes from adapter training, not inference.
+        \item Under this accounting, the ABM is both \textbf{more accurate} and \textbf{less expensive} than PUL.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Inference-Only Cost Tells a Different Story}
+    \begin{center}
+    \begin{tabular}{l @{\hspace{4.5em}} r}
+        \textbf{Method} & \textbf{Usage} \\
+        \midrule
+        PUL (with training)  & 929{,}850 sec\quad 988.9M tokens \\
+        PUL (inference only) & \phantom{9}16{,}211 sec\quad  \phantom{9}45.2M tokens \\
+        ABM                  & 433{,}015 sec\quad 220.4M tokens \\
+    \end{tabular}
+\end{center}
+
+    \vspace{1.0em}
+    \begin{block}{Key Takeaway}
+        \begin{itemize}
+            \item ABM is $\sim$27x slower at prediction time
+            \item ABM is $\sim$5x more token-intensive
+            \item PUL appears expensive only due to upfront training cost
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Per-User Difficulty Is Shared Across Methods}
+    \small
+    \begin{columns}[T,onlytextwidth]
+        \column{0.64\textwidth}
+        \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{per_user_accuracy.png}
+
+        \column{0.32\textwidth}
+        \begin{itemize}
+            \item Average Accuracy Range from 0.406 to 0.717
+            \item Cross-method user correlations stay high:
+            \begin{itemize}
+                \item LPB vs.\ LoRA: $r = 0.788$
+                \item LPB vs.\ ABM: $r = 0.721$
+                \item LoRA vs.\ ABM: $r = 0.744$
+            \end{itemize}
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{What Makes a User Easier to Predict?}
+    \small
+    \begin{columns}[T,onlytextwidth]
+        \column{0.50\textwidth}
+        \begin{block}{Ridge-regression coefficients}
+            \begin{tabular}{lc}
+                \toprule
+                \textbf{Feature} & \textbf{Coefficient} \\
+                \midrule
+                Binary bets & 0.054 \\
+                Comments & 0.041 \\
+                Total bets & -0.006 \\
+                Multiple-choice bet share & -0.026 \\
+                \bottomrule
+            \end{tabular}
+        \end{block}
+
+        \column{0.46\textwidth}
+        \begin{block}{Post-Hoc Difficulty Model}
+            \begin{itemize}
+                \item A four-feature ridge regression reaches $R^2 = 0.773$ and adjusted $R^2 = 0.682$.
+                \item Users concentrated in binary markets are easier to personalize.
+                \item Multiple-choice-heavy users are systematically harder.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.4em}
+    \takeaway{A large part of ``user difficulty'' is really \alert{task composition}. The benchmark is harder when a user's history contains more multiple-choice forecasting.}
+\end{frame}

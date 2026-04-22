@@ -1,0 +1,75 @@
+{
+  "bake_response": {
+    "adapter_id": "user-zgCIqq8AmRUYVu6AdQ9vVEJN8On1",
+    "bake_factor": 0.8888194417315588,
+    "scale": 0.7899999999999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_2",
+    "best_epoch_2"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.7899999999999999,
+  "ema_lambda_previous": 0.7,
+  "epoch_index": 2,
+  "epoch_total_training_seconds": 11133.30571239302,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7,
+    0.7899999999999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.6555382215288612,
+    "0.33": 0.6218408736349454,
+    "0.66": 0.6642745709828393,
+    "1.0": 0.6792511700468019
+  },
+  "lambda_star": 1.0,
+  "phase_durations_seconds": {
+    "persist": 0.35264006396755576,
+    "setup": 16.163992680143565,
+    "train": 5174.431791104842,
+    "validate": 5942.357288544066
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T19:15:44.771602+00:00",
+      "started_at": "2026-03-12T19:15:44.764867+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T19:15:44.764551+00:00",
+      "started_at": "2026-03-12T19:15:44.411909+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T16:10:27.621739+00:00",
+      "started_at": "2026-03-12T16:10:11.457746+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T17:36:42.053871+00:00",
+      "started_at": "2026-03-12T16:10:27.622093+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T19:15:44.411685+00:00",
+      "started_at": "2026-03-12T17:36:42.054406+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.7899999999999999,
+  "train_count": 7272,
+  "training_token_usage_epoch": {
+    "calls": 7272,
+    "input_tokens": 11348451,
+    "output_tokens": 62210,
+    "total_tokens": 11410661
+  },
+  "updated_at": "2026-03-12T19:15:44.771638+00:00",
+  "val_count": 3205,
+  "val_star": 0.6792511700468019
+}

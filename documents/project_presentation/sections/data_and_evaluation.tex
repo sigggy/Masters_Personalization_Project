@@ -1,0 +1,132 @@
+\section{Data and Evaluation}
+
+\sectiontransition{Data and Evaluation}{The Manifold dataset, strongest-user cohort, and the time-gated evaluation rules that keep the benchmark fair.}
+
+\begin{frame}{Dataset at a Glance}
+    \large
+    \textbf{Source and Scale}
+    \begin{itemize}
+        \item Manifold Markets public API
+        \item Approximately 180,000 users
+        \item Approximately 9.5 million bets and 560,000 comments
+        \item December 2021 to February 2026
+    \end{itemize}
+
+    \vspace{0.5em}
+
+    \textbf{Benchmark Focus}
+    \begin{itemize}
+        \item Strongest-user cohort $\mathcal{U}^{\star}$
+        \item 794,014 bets and 56,527 comments
+        \item Histories capped at 13,000 bets per user
+        \item \textbf{Binary and multiple-choice markets}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Strongest-User Cohort and Chronological Splits}
+    \Large
+    \vspace{0.5em}
+
+    \begin{block}{Per-User Timeline}
+        For each user $u \in \mathcal{U}^{\star}$, bets are ordered in canonical time as
+        \[
+            (b_1^{(u)}, b_2^{(u)}, \dots, b_{T_u}^{(u)})
+        \]
+        and then split chronologically into $\mathcal{D}_{\text{train}}^{(u)}$, $\mathcal{D}_{\text{val}}^{(u)}$, and $\mathcal{D}_{\text{test}}^{(u)}$.
+    \end{block}
+
+    \vspace{0.5em}
+
+    \textbf{Shared Evaluation Contract }
+            The same per-user splits are used for every method, and headline results are reported on $\mathcal{D}_{\text{test}}^{(u)}$.
+\end{frame}
+
+\begin{frame}{Task Definition: Predict the User, Not the Market}
+    \large
+    \textbf{Prediction Target} \\
+    For each time step $i$, the goal is to predict the outcome selected by user $u$.
+    
+    \vspace{1.0em}
+
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \textbf{$\mathcal{U}_i$: User Context}
+
+        \vspace{0.3em}
+        Prior bets, comments, and user-level statistics available before step $i$.
+
+        \column{0.48\textwidth}
+        \textbf{$\mathcal{C}_i$: Contract Context}
+
+        \vspace{0.3em}
+        Question text, description, outcome type, and market state for the current contract.
+    \end{columns}
+
+    \vspace{1.0em}
+
+    \begin{block}{Experimental Unit}
+        For bet $b_i^{(u)}$, the model sees $\mathcal{U}_i$ and $\mathcal{C}_i$, then predicts $\hat{y}_i$.
+        \[
+            (\mathcal{U}_i, \mathcal{C}_i) \longrightarrow \hat{y}_i
+        \]
+        Success means $\hat{y}_i = y_i$.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Task Definition Example}
+    \small
+
+    \begin{columns}[T,onlytextwidth]
+        \column{0.49\textwidth}
+        \begin{block}{$\mathcal{C}_i$: Contract Context}
+            \textbf{Question:} How will Deadline rank the top 5 biggest box office bombs of 2023?
+
+    
+            \vspace{0.4em}
+            \textbf{Highlighted Answer Choices:}
+            \begin{itemize}
+                \item The Marvels
+                \item The Flash
+                \item Indiana Jones and the Dial of Destiny
+                \item Fast X
+                \item Wish
+            \end{itemize}
+        \end{block}
+
+        \column{0.49\textwidth}
+        \begin{block}{$\mathcal{U}_i$: User Context}
+            \textbf{User ID:} \texttt{Iua2KQvL6KYcfGLGNI6PVeGkseo1}
+
+            \vspace{0.4em}
+            \textbf{Reasoning Signal (Prior Comment):}
+
+            \vspace{0.2em}
+            \emph{``Early tracking has been extremely strong… 'Deadpool \& Wolverine' looking to slash records… strong contender… but unlikely to surpass Inside Out 2..."}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.6em}
+
+    \textbf{Ground Truth Decision:} $y_i = \text{Indiana Jones and the Dial of Destiny}$
+
+\end{frame}
+
+
+
+\begin{frame}{Leakage Controls}
+    \large
+    \textbf{Temporal Gating} \\[0.3em]
+    At time step $i$, only information available before that step may appear in $\mathcal{U}_i$ or $\mathcal{C}_i$.
+
+    \vspace{1.2em}
+
+    \textbf{Contract Isolation} \\[0.3em]
+    $\mathcal{U}_i$ excludes prior interactions on the same contract, preventing trivial leakage when a user splits one decision into multiple bets.
+
+    \vspace{1.2em}
+
+    \textbf{Why This Matters} \\[0.3em]
+    All methods solve the same sequential task under the same leakage controls. \\[0.3em] 
+    \textbf{Primary metric}: exact-match decision accuracy on $\mathcal{D}_{\text{test}}^{(u)}$.
+
+\end{frame}

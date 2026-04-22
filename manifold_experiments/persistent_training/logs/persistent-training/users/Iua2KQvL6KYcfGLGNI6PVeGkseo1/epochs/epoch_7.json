@@ -1,0 +1,79 @@
+{
+  "bake_response": {
+    "adapter_id": "user-Iua2KQvL6KYcfGLGNI6PVeGkseo1",
+    "bake_factor": 0.720829058792721,
+    "scale": 0.5195945319999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_7"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.5195945319999999,
+  "ema_lambda_previous": 0.45942076,
+  "epoch_index": 7,
+  "epoch_total_training_seconds": 14524.604694572743,
+  "improved": false,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.8979999999999999,
+    0.7275999999999999,
+    0.70732,
+    0.594124,
+    0.5148868,
+    0.45942076,
+    0.5195945319999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.2693562741026402,
+    "0.33": 0.31770987837436965,
+    "0.66": 0.3289824977751409,
+    "1.0": 0.3286858498961732
+  },
+  "lambda_star": 0.66,
+  "phase_durations_seconds": {
+    "persist": 0.1708209770731628,
+    "setup": 19.598252285737544,
+    "train": 6292.320054859854,
+    "validate": 8212.515566450078
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-16T02:43:52.636322+00:00",
+      "started_at": "2026-03-16T02:43:52.629559+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-16T02:43:52.629247+00:00",
+      "started_at": "2026-03-16T02:43:52.458424+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-15T22:42:07.621810+00:00",
+      "started_at": "2026-03-15T22:41:48.023564+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-16T00:26:59.942190+00:00",
+      "started_at": "2026-03-15T22:42:07.622150+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-16T02:43:52.458187+00:00",
+      "started_at": "2026-03-16T00:26:59.942642+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.5195945319999999,
+  "train_count": 7650,
+  "training_token_usage_epoch": {
+    "calls": 7650,
+    "input_tokens": 13490248,
+    "output_tokens": 101430,
+    "total_tokens": 13591678
+  },
+  "updated_at": "2026-03-16T02:43:52.636361+00:00",
+  "val_count": 3371,
+  "val_star": 0.3289824977751409
+}

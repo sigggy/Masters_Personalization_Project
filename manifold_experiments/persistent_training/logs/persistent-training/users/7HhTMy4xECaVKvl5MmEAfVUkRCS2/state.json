@@ -1,0 +1,71 @@
+{
+  "best_epoch": 5,
+  "best_lambda": 0.66,
+  "best_val_metric": 0.5602249186149748,
+  "checkpoint_meta": {
+    "bake_response": {
+      "adapter_id": "user-7HhTMy4xECaVKvl5MmEAfVUkRCS2",
+      "bake_factor": 0.8789605744286827,
+      "scale": 0.7725716913999998,
+      "updated_tensors": 112
+    },
+    "checkpoint_tags_written": [
+      "last_epoch_8"
+    ],
+    "ema_lambda": 0.7725716913999998,
+    "lambda_history_tail": [
+      0.8979999999999999,
+      0.9285999999999999,
+      0.7490199999999998,
+      0.6233139999999998,
+      0.6343197999999999,
+      0.7440238599999999,
+      0.8208167019999999,
+      0.7725716913999998
+    ],
+    "last": {
+      "response": {
+        "adapter_id": "user-7HhTMy4xECaVKvl5MmEAfVUkRCS2",
+        "checkpoint_bytes": 20226135,
+        "checkpoint_path": "/home/jacksigler/SN-personalization/lora_worker_checkpoints/user-7HhTMy4xECaVKvl5MmEAfVUkRCS2/last_epoch_8.pt",
+        "tag": "last_epoch_8"
+      },
+      "saved_at": "2026-03-16T02:54:40.392633+00:00",
+      "tag": "last_epoch_8"
+    },
+    "requested_deactivation_reason": null,
+    "safe_bake_scale": 0.7725716913999998,
+    "training_token_usage": {
+      "calls": 61344,
+      "input_tokens": 95201456,
+      "output_tokens": 515096,
+      "total_tokens": 95716552
+    },
+    "training_token_usage_epoch": {
+      "calls": 7668,
+      "input_tokens": 11900182,
+      "output_tokens": 64387,
+      "total_tokens": 11964569
+    },
+    "validation": {
+      "ema_converged": false,
+      "ema_lambda": 0.7725716913999998,
+      "ema_lambda_previous": 0.8208167019999999,
+      "epoch_index": 8,
+      "lambda_metrics": {
+        "0.0": 0.45427641313998224,
+        "0.33": 0.4616750517904706,
+        "0.66": 0.49896419058893166,
+        "1.0": 0.48831015093222846
+      },
+      "lambda_star": 0.66,
+      "safe_bake_scale": 0.7725716913999998,
+      "val_star": 0.49896419058893166
+    }
+  },
+  "epochs_completed": 8,
+  "last_error": "early_stopping",
+  "status": "idle",
+  "updated_at": "2026-03-16T00:24:05.594589+00:00",
+  "user_id": "7HhTMy4xECaVKvl5MmEAfVUkRCS2"
+}

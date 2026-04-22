@@ -1,0 +1,70 @@
+{
+  "best_epoch": 4,
+  "best_lambda": 0.33,
+  "best_val_metric": 0.32957579353307626,
+  "checkpoint_meta": {
+    "bake_response": {
+      "adapter_id": "user-Iua2KQvL6KYcfGLGNI6PVeGkseo1",
+      "bake_factor": 0.720829058792721,
+      "scale": 0.5195945319999999,
+      "updated_tensors": 112
+    },
+    "checkpoint_tags_written": [
+      "last_epoch_7"
+    ],
+    "ema_lambda": 0.5195945319999999,
+    "lambda_history_tail": [
+      0.8979999999999999,
+      0.7275999999999999,
+      0.70732,
+      0.594124,
+      0.5148868,
+      0.45942076,
+      0.5195945319999999
+    ],
+    "last": {
+      "response": {
+        "adapter_id": "user-Iua2KQvL6KYcfGLGNI6PVeGkseo1",
+        "checkpoint_bytes": 20226135,
+        "checkpoint_path": "/home/jacksigler/SN-personalization/lora_worker_checkpoints/user-Iua2KQvL6KYcfGLGNI6PVeGkseo1/last_epoch_7.pt",
+        "tag": "last_epoch_7"
+      },
+      "saved_at": "2026-03-16T02:43:52.629197+00:00",
+      "tag": "last_epoch_7"
+    },
+    "requested_deactivation_reason": null,
+    "safe_bake_scale": 0.5195945319999999,
+    "training_token_usage": {
+      "calls": 53550,
+      "input_tokens": 94431736,
+      "output_tokens": 710010,
+      "total_tokens": 95141746
+    },
+    "training_token_usage_epoch": {
+      "calls": 7650,
+      "input_tokens": 13490248,
+      "output_tokens": 101430,
+      "total_tokens": 13591678
+    },
+    "validation": {
+      "ema_converged": false,
+      "ema_lambda": 0.5195945319999999,
+      "ema_lambda_previous": 0.45942076,
+      "epoch_index": 7,
+      "lambda_metrics": {
+        "0.0": 0.2693562741026402,
+        "0.33": 0.31770987837436965,
+        "0.66": 0.3289824977751409,
+        "1.0": 0.3286858498961732
+      },
+      "lambda_star": 0.66,
+      "safe_bake_scale": 0.5195945319999999,
+      "val_star": 0.3289824977751409
+    }
+  },
+  "epochs_completed": 7,
+  "last_error": "early_stopping",
+  "status": "idle",
+  "updated_at": "2026-03-16T00:26:59.946104+00:00",
+  "user_id": "Iua2KQvL6KYcfGLGNI6PVeGkseo1"
+}

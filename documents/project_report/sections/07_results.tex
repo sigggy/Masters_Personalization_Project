@@ -1,0 +1,59 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Training}
+
+Persistent training ran for 253.8 hours, or roughly 10.6 days, across the strongest-user cohort. For the training diagnostics in this subsection, I exclude one corrupted user artifact, leaving 15 analyzable users. The resulting training trajectories show substantial heterogeneity in how long different users remain worth training. As shown in \strongfigref{train-1}, 10 of 15 users reached their best validation score by epoch 3, and 14 of 15 did so by epoch 4. However, the median user still spent roughly $43\%$ of total training time after its best epoch, suggesting that the current early-stopping policy is conservative and allows substantial post-peak training.
+
+The validation-time lambda scan also shows meaningful user-level variation. The best validation lambda values were distributed across $\lambda \in \{0.33, 0.66, 1.00\}$ with counts $\{4,6,5\}$ respectively, and no user preferred $\lambda = 0$. This indicates that every analyzable user benefited from some non-zero amount of adapter scaling, but that the amount of useful adaptation was not constant across the cohort.
+
+\reportfigure[0.75\linewidth]{persistent_training_horizon.png}{Per-user training time to peak validation performance}{train-1}
+
+\strongfigref{train-2} compares each user's best validation score with that same user's PUL experiment score. The relationship is strong. The Pearson correlation is $r = 0.836$. On average, experiment scores were lower than best validation scores by 0.053 absolute accuracy, so validation is not perfectly calibrated. However, the user ordering transfers well enough that validation performance is clearly informative about experiment-time performance. This is the main evidence that the validation-time lambda scan was selecting real signal rather than fitting noise.
+
+\reportfigure[0.60\linewidth]{persistent_training_val_vs_exp.png}{Best validation score versus PUL experiment score for each user.}{train-2}
+
+
+\FloatBarrier
+\subsection{Primary Comparison}
+
+The long-horizon experiment evaluated each method on 27,910 user-rounds over 167.6 hours. Across the run, 465 rounds failed, yielding a successful-round rate of $98.3\%$. The dominant failure modes were GPU memory errors for long adapter contexts and transient Gemini API failures. Despite those failures, the run was stable enough to support a direct comparison across methods.
+
+The headline accuracy comparison is shown in \strongfigref{total-accuracy}. The Agent-Based Method (ABM) is the clear winner at $67.3\%$ accuracy, compared with $48.9\%$ for PUL, $48.4\%$ for the LLM Prompting Baseline (LPB), and $40.0\%$ for the Random Sampling Baseline (RSB). This is an 18.4 percentage point gain over PUL. The more interesting secondary result is that PUL essentially matches the LPB overall, outperforming it by 0.55 percentage points despite using Qwen 7B as its base model. On the 15-user subset retained for user-level diagnostics, the ABM is the best method for 14 users, while PUL outperforms the LPB for 10 users.
+
+\reportfigure[0.75\linewidth]{total_accuracy.png}{Overall accuracy by method on $\mathcal{U}^{\star}$.}{total-accuracy}
+
+\subsection{Resource Tradeoffs}
+
+The full timing and token breakdowns are provided in \strongappref{app:resource-tradeoffs}. Those appendix figures show that the ABM also dominates PUL on measured experiment-time cost once training is included. PUL requires $2.15\times$ more wall-clock time and $4.49\times$ more tokens than the ABM, with the vast majority of that cost coming from training rather than inference. Under this accounting, PUL is both less accurate and more expensive than the ABM in the long-horizon setting.
+
+That said, the resource accounting in those figures is incomplete in an important way. PUL is built on a self-hosted open model, so after training it does not incur per-query API charges in the way that the LPB or ABM do. By contrast, the LPB and ABM are externally billed at inference time, and any deployment decision would need to account for that recurring API cost even though it is not visible in the token and wall-clock plots alone. I also do not observe the upstream training cost of Gemini itself. That cost is surely enormous, but it is outside the scope of what can be measured from the experiment logs. The fairest interpretation is that the appendix figures compare visible experiment-time usage rather than full lifecycle cost.
+
+If I isolate inference-time usage, the comparison changes direction. PUL uses only 16{,}211 seconds and 45.2 million tokens during evaluation, while the ABM uses 433{,}015 seconds and 220.4 million tokens. This makes the ABM roughly $26.7\times$ slower and $4.87\times$ more token-intensive at prediction time. In other words, the ABM wins under full experiment accounting because PUL pays a very large upfront training cost. Once that training cost is sunk, PUL is the much cheaper runtime method.
+\subsection{Per User Difficulty}
+
+Per-user performance is not uniform across the strongest-user cohort. Averaging across the three non-random methods produces a clear shared difficulty ordering. Per-user average accuracy ranges from $0.406$ to $0.717$ with a standard deviation of $0.113$. The easiest user for the model-based methods is BTE at $0.717$, while the hardest is Ziddletwix at $0.406$. Figure~\ref{fig:total-user-accuracy} shows that this is not just noise in one method. Users that are easy for one model tend to be easy for the others as well.
+
+That shared structure is reflected in the cross-method correlations. Across users, the LPB and PUL have correlation $r = 0.788$, the LPB and ABM have $r = 0.721$, and PUL and the ABM have $r = 0.744$. Even the RSB is positively correlated with the learned methods, which suggests that some users are intrinsically easier because their forecasting histories induce more predictable evaluation rounds. The main conclusion is that user identity creates a real difficulty axis that is largely shared across methods, even though the ABM still dominates on absolute accuracy.
+
+\reportfigure[0.70\linewidth]{per_user_accuracy.png}{Per-user accuracy by method on the strongest-user cohort.}{total-user-accuracy}
+
+To understand what drives that shared difficulty, I joined the experiment scores with static user features and ran a small post-hoc strongest-user analysis. Simple behavior statistics already carry substantial signal. The strongest positive correlation with average non-random accuracy is the number of binary bets ($r = 0.793$), followed by comment count ($r = 0.598$) and binary-bet share ($r = 0.571$). The strongest negative correlation is multiple-choice bet share ($r = -0.608$). Intuitively, users who mostly trade binary markets appear easier to personalize than users whose activity is concentrated in multiple-choice markets.
+
+A four-feature ridge regression using these static features explains a substantial share of the across-user variance. For the non-random average score target, the model reaches $R^2 = 0.773$ with adjusted $R^2 = 0.682$ and RMSE $= 0.052$. The learned coefficients in \strongtabref{user-difficulty-regression} are consistent with the correlation analysis. More binary betting and more commenting push predicted performance up, while heavier multiple-choice usage pushes it down. I do not treat this as a causal model, but it is strong evidence that a large fraction of per-user difficulty is predictable from coarse properties of a user's market history.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Feature} & \textbf{Coefficient} \\
+\midrule
+Binary bets & 0.054 \\
+Comments & 0.041 \\
+Total bets & -0.006 \\
+Multiple-choice bet share & -0.026 \\
+\bottomrule
+\end{tabular}
+\caption{Standardized ridge-regression coefficients for predicting per-user accuracy from static behavioral features.}
+\label{tab:user-difficulty-regression}
+\end{table}

@@ -1,0 +1,74 @@
+{
+  "bake_response": {
+    "adapter_id": "user-BgCeVUcOzkexeJpSPRNomWQaQaD3",
+    "bake_factor": 0.8938679992034617,
+    "scale": 0.7989999999999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_1",
+    "best_epoch_1"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.7989999999999999,
+  "ema_lambda_previous": 1.0,
+  "epoch_index": 1,
+  "epoch_total_training_seconds": 11414.4665400628,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.5159844636988348,
+    "0.33": 0.5294293397072005,
+    "0.66": 0.5258440394383029,
+    "1.0": 0.5123991634299373
+  },
+  "lambda_star": 0.33,
+  "phase_durations_seconds": {
+    "persist": 0.32369832694530487,
+    "setup": 9.010462529957294,
+    "train": 6137.2548225172795,
+    "validate": 5267.877556688618
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T10:41:04.596595+00:00",
+      "started_at": "2026-03-12T10:41:04.589588+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T10:41:04.589364+00:00",
+      "started_at": "2026-03-12T10:41:04.265650+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T07:30:59.132088+00:00",
+      "started_at": "2026-03-12T07:30:50.121627+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T09:13:16.387255+00:00",
+      "started_at": "2026-03-12T07:30:59.132437+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T10:41:04.265230+00:00",
+      "started_at": "2026-03-12T09:13:16.387687+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.7989999999999999,
+  "train_count": 7596,
+  "training_token_usage_epoch": {
+    "calls": 7596,
+    "input_tokens": 13402018,
+    "output_tokens": 71631,
+    "total_tokens": 13473649
+  },
+  "updated_at": "2026-03-12T10:41:04.596631+00:00",
+  "val_count": 3347,
+  "val_star": 0.5294293397072005
+}

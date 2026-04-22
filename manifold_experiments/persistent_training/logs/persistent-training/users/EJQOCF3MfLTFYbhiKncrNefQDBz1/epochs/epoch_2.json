@@ -1,0 +1,75 @@
+{
+  "bake_response": {
+    "adapter_id": "user-EJQOCF3MfLTFYbhiKncrNefQDBz1",
+    "bake_factor": 0.9269843580125826,
+    "scale": 0.8593,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_2",
+    "best_epoch_2"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.8593,
+  "ema_lambda_previous": 0.7989999999999999,
+  "epoch_index": 2,
+  "epoch_total_training_seconds": 12246.501168244518,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999,
+    0.8593
+  ],
+  "lambda_metrics": {
+    "0.0": 0.6952002445735249,
+    "0.33": 0.7566493427086518,
+    "0.66": 0.7701008865790279,
+    "1.0": 0.7859981656985632
+  },
+  "lambda_star": 1.0,
+  "phase_durations_seconds": {
+    "persist": 0.3321710480377078,
+    "setup": 15.723231060896069,
+    "train": 5846.534777339548,
+    "validate": 6383.910988796037
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T16:47:14.386150+00:00",
+      "started_at": "2026-03-12T16:47:14.380486+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T16:47:14.380221+00:00",
+      "started_at": "2026-03-12T16:47:14.048036+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T13:23:23.600921+00:00",
+      "started_at": "2026-03-12T13:23:07.877696+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T15:00:50.136116+00:00",
+      "started_at": "2026-03-12T13:23:23.601344+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T16:47:14.047555+00:00",
+      "started_at": "2026-03-12T15:00:50.136576+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.8593,
+  "train_count": 7423,
+  "training_token_usage_epoch": {
+    "calls": 7423,
+    "input_tokens": 11648503,
+    "output_tokens": 60664,
+    "total_tokens": 11709167
+  },
+  "updated_at": "2026-03-12T16:47:14.386182+00:00",
+  "val_count": 3271,
+  "val_star": 0.7859981656985632
+}

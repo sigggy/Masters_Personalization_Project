@@ -1,0 +1,80 @@
+{
+  "bake_response": {
+    "adapter_id": "user-7HhTMy4xECaVKvl5MmEAfVUkRCS2",
+    "bake_factor": 0.8789605744286827,
+    "scale": 0.7725716913999998,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_8"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.7725716913999998,
+  "ema_lambda_previous": 0.8208167019999999,
+  "epoch_index": 8,
+  "epoch_total_training_seconds": 14128.876027307007,
+  "improved": false,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.8979999999999999,
+    0.9285999999999999,
+    0.7490199999999998,
+    0.6233139999999998,
+    0.6343197999999999,
+    0.7440238599999999,
+    0.8208167019999999,
+    0.7725716913999998
+  ],
+  "lambda_metrics": {
+    "0.0": 0.45427641313998224,
+    "0.33": 0.4616750517904706,
+    "0.66": 0.49896419058893166,
+    "1.0": 0.48831015093222846
+  },
+  "lambda_star": 0.66,
+  "phase_durations_seconds": {
+    "persist": 0.16821253160014749,
+    "setup": 15.185133574996144,
+    "train": 5078.889743254054,
+    "validate": 9034.632937946357
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-16T02:54:40.398339+00:00",
+      "started_at": "2026-03-16T02:54:40.392982+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-16T02:54:40.392676+00:00",
+      "started_at": "2026-03-16T02:54:40.224461+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-15T22:59:26.700750+00:00",
+      "started_at": "2026-03-15T22:59:11.515625+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-16T00:24:05.590833+00:00",
+      "started_at": "2026-03-15T22:59:26.701095+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-16T02:54:40.224203+00:00",
+      "started_at": "2026-03-16T00:24:05.591277+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.7725716913999998,
+  "train_count": 7668,
+  "training_token_usage_epoch": {
+    "calls": 7668,
+    "input_tokens": 11900182,
+    "output_tokens": 64387,
+    "total_tokens": 11964569
+  },
+  "updated_at": "2026-03-16T02:54:40.398371+00:00",
+  "val_count": 3379,
+  "val_star": 0.49896419058893166
+}

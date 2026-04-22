@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage{times}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage[dvipsnames]{xcolor}
+
+\newcommand{\InlineMarker}[1]{\textsuperscript{\textcolor{BrickRed}{[#1]}}}
+\newcommand{\CiteMarker}[1]{\textsuperscript{\textcolor{Magenta}{[#1]}}}
+\newcommand{\SectionFeedback}[1]{\textcolor{RoyalBlue}{\small\textbf{Section Feedback:} #1}}
+
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[itemize]{topsep=6pt,itemsep=2pt,parsep=2pt,partopsep=0pt}
+\setlength{\parindent}{0pt}
+
+\geometry{left=1.4in,right=1.4in,top=0.7in,bottom=.7in}
+
+
+\title{User-Level Downstream Personalization for Decision Making}
+\author{Jack ``Siggy'' Sigler \\ Colorado School of Mines}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Progress}
+
+So far, I have completed the entire experimental setup outlined in the original project proposal:
+\begin{itemize}
+    \item Created an ETL pipeline and resulting dataset of Manifold users suitable for various learning tasks  
+    \item Implemented the RCP, RAG, and LoRA experiments  
+    \item Implemented a distributed adapter-based training network  
+\end{itemize}
+
+
+\section{Hypothesis}
+
+There has recently been significant momentum around agent-based systems that rely on structured tool use and test-time reasoning rather than heavy task-specific fine-tuning. At the same time, per-user adapter training can be compute-intensive and operationally complex, especially when scaled across many users. This extension explores whether strong performance can be achieved through careful system design rather than expensive additional training. \\
+
+
+\textbf{In user-level decision modeling, a well-structured agent that uses tools and effective context management can match or outperform per-user fine-tuned adapters, without requiring expensive training.}
+
+
+\section{Specific Implementation Goals}
+
+In addition to the random baseline, I will implement three new experimental methods. The strong user list will be refined to 16 users, and each user’s decisions will be split into consistent Train, Validation, and Test sets across all methods.
+
+\begin{enumerate}
+    \item \textbf{Persistent LoRA Adapter:} A user-specific adapter trained over multiple passes of the training data, with validation-based model selection.
+    
+    \item \textbf{Manifold Decision Agent:} An extended agent implementation with increased context budget, expanded tool access, and improved context compaction mechanisms.
+    
+    \item \textbf{Agent + Adapter:} A hybrid system combining tool-based reasoning with a trained LoRA adapter to evaluate whether combining procedural and parameter-based personalization yields improved validation performance.
+\end{enumerate}
+
+
+
+\end{document}

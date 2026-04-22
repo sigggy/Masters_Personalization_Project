@@ -1,0 +1,74 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+gpu_api/gpu_venv/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+*.crt
+*.key
+*.pem
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
+
+# Local dumps and scratch outputs
+/data_dumps/
+/backup_core.dump
+/output.txt
+/manifold_api/output.txt
+
+# Generated experiment artifacts
+/manifold_experiments/**/logs/*
+/manifold_experiments/**/data/*_data*/
+/manifold_experiments/**/data/*_analysis*/
+/manifold_experiments/**/data/strong_user/
+/manifold_experiments/data/persistent_experiment/manifest.json
+
+!/manifold_experiments/persistent_experiment/logs/persistent-experiment/
+!/manifold_experiments/persistent_experiment/logs/persistent-experiment/**
+!/manifold_experiments/persistent_training/logs/persistent-training/
+!/manifold_experiments/persistent_training/logs/persistent-training/**
+
+# LaTeX build artifacts
+/project_proposal/*.aux
+/project_proposal/*.bbl
+/project_proposal/*.blg
+/project_proposal/*.fdb_latexmk
+/project_proposal/*.fls
+/project_proposal/*.out
+/project_proposal/*.pdf
+/project_proposal/*.synctex.gz
+/project_proposal/*.toc
+/project_report/*.aux
+/project_report/*.bbl
+/project_report/*.blg
+/project_report/*.fdb_latexmk
+/project_report/*.fls
+/project_report/*.log
+/project_report/*.out
+/project_report/*.pdf
+/project_report/*.synctex.gz
+/project_report/*.toc
+/project_report/build/
+
+# Runtime logs
+*.log
+
+
+# Latex Files
+.toc
+.aux
+.fdb_latexmk
+.out
+.snm
+
+
+*.csv
+ml_proposal/

@@ -1,0 +1,92 @@
+\section{System Architecture}
+\label{sec:system-architecture}
+
+\subsection{\texorpdfstring{System Summary}{System Summary}}
+
+\reportfigure[0.70\linewidth]{system.png}{High-level summary of the experimental system architecture}{system-overview}
+The overall system is organized around a CPU-side orchestration layer that owns data access, retrieval, experiment control, and logging, while specialized external services handle model execution and agent-side tool use. PostgreSQL serves as the shared store for normalized market data, user histories, and embedding-backed retrieval state, allowing every method to operate over the same leakage-safe source of truth.
+
+\strongfigref{system-overview} summarizes this design. The CPU-side orchestrator constructs time-gated inputs from the database, dispatches model work to remote GPU nodes through a lightweight GPU API, and exposes a constrained tool-call API for the agent-based method. This separation keeps the data and evaluation logic centralized on the CPU side while allowing training and inference to scale across multiple GPU workers.
+
+
+\subsection{RAG Retrieval}
+
+To enrich the user context $\mathcal{U}_i$, I introduced a semantic retrieval system over each user’s historical bets and comments. For users in $\mathcal{U}^{\star}$, contract-question embeddings for past bets and text embeddings for past comments are precomputed with \textbf{BAAI/bge-m3} and stored in PostgreSQL using \textbf{pgvector}. At inference time, the system reuses the most recent stored embedding for the target contract and retrieves the top-$k$ most similar historical bets and top-$k$ most similar historical comments for user $u$, subject to strict time gating ($created\_time < before\_time$) and exclusion of the current contract to prevent leakage.
+
+To keep the retrieved history within the prompt budget, I apply a greedy context-packing scheme. Each retrieved item is assigned an approximate token cost based on its serialized JSON length, and the total context budget is split evenly between bet history and comment history. The highest-similarity items that fit are selected from each group first; any remaining budget is then filled using the highest-similarity leftover items from either group. Long comments may also be truncated before packing.
+
+
+\subsection{Distributed Training Network}
+
+To train the persistent per-user adapters used by the PUL method, I built a distributed training network that separates CPU-side orchestration from GPU-side model execution. The experiment orchestrator and data layer run on a CPU machine connected to PostgreSQL, while a pool of remote GPU workers hosts the base \textbf{Qwen2.5-7B-Instruct} model together with its LoRA adapter runtime. Because the base model fits on a single A100 GPU, parallelism is achieved across users rather than within a single model replica: each worker trains one user-specific adapter at a time, allowing multiple $(u,\text{worker})$ pairs to progress in parallel.
+
+To reduce network overhead, the base model and active adapter state remain resident on the GPU worker during training. For each epoch, the CPU orchestrator assigns a user $u \in \mathcal{U}^{\star}$ to an available worker, constructs the time-gated retrieval-augmented prompts on the CPU, and sends the resulting supervised training examples to the worker through a lightweight GPU API. The worker then performs the local LoRA update steps, while the CPU side retains responsibility for scheduling, data access, split management, and artifact logging.
+
+The same worker-level pinning pattern is reused at inference time in the persistent evaluation pipeline. Once a user $u \in \mathcal{U}^{\star}$ is assigned to a worker, that worker processes the full sequential evaluation for that user, keeping the relevant adapter checkpoint resident on the paired GPU worker while the CPU side constructs prompts, issues API calls, and logs artifacts. This avoids repeatedly shuffling adapter state across workers during evaluation and keeps the runtime behavior aligned with the training architecture.
+
+
+With this execution model in place, training proceeds on a per-user basis with validation driven updates after each epoch. Where the same worker evaluates the adapter on that user's validation split using deterministic decoding. Concretely, the worker sweeps a fixed scale grid $\lambda \in \{0.0, 0.33, 0.66, 1.0\}$, applies each scale to the adapter during batched validation inference, and selects the best-performing value $\lambda_t^{\star}$, with ties broken in favor of the larger scale. If this validation score improves on the user's previous best, that epoch's adapter state is promoted to the user's durable \texttt{best} checkpoint, which is the only best-checkpoint state later used for persistent evaluation. The orchestrator also records the associated best epoch, selected $\lambda_t^{\star}$, and full per-$\lambda$ validation metrics in the user artifacts so that the chosen checkpoint can be reproduced and reloaded exactly. This scale controls how strongly the learned LoRA adapter influences generation relative to the base model, so the sweep serves as a lightweight calibration step after every epoch rather than treating adapter strength as a fixed constant.
+
+Rather than baking $\lambda_t^{\star}$ directly into the checkpoint, the system smooths it across epochs with an exponential moving average,
+\[
+\bar{\lambda}_t = 0.3 \lambda_t^{\star} + 0.7 \bar{\lambda}_{t-1},
+\]
+with a minimum value of $0.1$. This prevents large epoch-to-epoch swings in adapter strength and yields more stable checkpoints.
+Early stopping is applied at the user level. A user is retired if validation fails to produce a new best checkpoint for three consecutive epochs. Training can also stop once the smoothed scale has effectively converged, defined as a spread of less than $0.05$ across the three most recent EMA values.
+Together, these rules limit unnecessary training once a user-specific adapter has stabilized, while still allowing the system to checkpoint and resume each user's state without retransmitting full model weights.
+
+To make this concrete, I now show how the smoothed scale $\bar{\lambda}_t$ is incorporated directly into the LoRA parameters and how it affects the model weights.
+Let $A_t$ and $B_t$ denote the LoRA matrices after epoch $t$. I bake the EMA scale into the adapter by defining:
+\[
+A_t^\star = \sqrt{\bar{\lambda}_t}\, A_t,
+\qquad
+B_t^\star = \sqrt{\bar{\lambda}_t}\, B_t
+\]
+so that the effective low-rank update becomes
+\[
+B_t^\star A_t^\star = \bar{\lambda}_t \, B_t A_t.
+\]
+
+\vspace{0.5em}
+
+The model weights at time $t$ are then:
+\[
+W_t = W_{\text{base}} + \delta \, B_t^\star A_t^\star
+\]
+where $A_t^\star, B_t^\star$ are the scaled matrices and 
+\[
+\delta = \frac{\alpha}{r}
+\]
+is the standard LoRA scaling factor, with $\alpha$ the LoRA scaling hyperparameter and $r$ the rank. 
+
+\vspace{0.3em}
+\begin{itemize}
+    \item $\bar{\lambda}_t$ controls \emph{time-varying strength} of the adapter
+    \item $\delta$ sets the \emph{overall scale} of LoRA updates
+\end{itemize}
+
+This shows that $\bar{\lambda}_t$ directly modulates the magnitude of the low-rank update applied to the base model at each epoch.
+
+  
+\subsection{Agent Infrastructure}
+
+In order to support the ABM, I designed a lightweight tool-call API together with a context compactor. The tool API is implemented as a simple microservice that gives the agent guardrailed access to the PostgreSQL-backed user history and embedding indexes. Since the database is quite large, and similarity search can quickly incur large costs, the tool layer enforces strict request bounds on listing and retrieval operations. More importantly, it also enforces the same temporal gating used throughout the evaluation: the agent may only access information available before the current prediction step $i$.
+
+Architecturally, the tool API expands $\mathcal{U}_i$ without changing $\mathcal{C}_i$. The contract context $\mathcal{C}_i$ remains the same static contract payload used by the other prompting methods, while the agent uses tool calls to gather additional user-specific evidence for $\mathcal{U}_i$, such as recent bets, aggregate betting statistics, semantically similar prior bets, and semantically similar prior comments on the target contract. This keeps the ABM comparable to the other methods while allowing $\mathcal{U}_i$ to be constructed dynamically at inference time.
+
+In an effort to still allow the agent to have long-range memory of a user across thousands of historical actions, while preserving proper time gating and contract isolation, I introduced a context compactor. The compactor maintains a leakage-safe approximation to a much larger user history and injects that approximation back into future prompts as part of $\mathcal{U}_i$.
+
+The compactor operates as a three-layer growing window of context:
+\begin{enumerate}
+    \item \textbf{Per-Contract Event Ledgers:} Raw, time-gated bet and comment events from the user history prior to $b_i^{(u)}$, stored separately by contract. These ledgers are part of the internal state used to build $\mathcal{U}_i$, but they are never injected directly into the prompt.
+    \item \textbf{Future-Safe Checkout Buffers:} Events promoted out of the ledgers once a contract is ``closed'' for that user, meaning there is no later bet by the same user on that contract. This promotion rule enforces contract isolation and makes the buffered events safe to reuse in future $\mathcal{U}_j$ contexts.
+    \item \textbf{Compacted Prompt Memory:} Two bounded text summaries, one for bets and one for comments, produced from the future-safe buffers by the LLM compactor. This is the only compactor layer injected into later agent prompts, and therefore the only compactor-managed component that directly augments $\mathcal{U}_i$.
+\end{enumerate}
+
+Operationally, every $k$ rounds the compactor checks which Layer 1 contracts have no future user bets remaining and moves those events into Layer 2. Once Layer 2 accrues enough future-safe context, the system issues a compaction request to the same base agent model, updating Layer 3 according to
+\[
+\texttt{compact}\bigl(\texttt{old\_memory} + \texttt{future\_safe\_events}\bigr).
+\]
+In this way, the ABM can carry forward a compact approximation to long-range user behavior without directly exposing raw historical sequences in the prompt window. The specific compaction prompts are provided in \strongappref{app:abm-compactor-prompts}, along with the full compactor hyperparameters used in the experiment.
+
+As in the persistent adapter architecture, the inference runtime is also organized around stable per-user CPU-side execution. Once a user is assigned to an evaluation thread, that thread owns the agent loop, tool client, and compactor state for the full sequential rollout over that user's bets, while the tool API remains an external read-only service boundary. This avoids rebuilding compactor state across rounds and preserves a consistent notion of $\mathcal{U}_i$ as the user timeline advances.

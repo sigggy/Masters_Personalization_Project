@@ -1,0 +1,48 @@
+\section{Project Proposal}
+
+\sectiontransition{Problem Proposal}{The research question, how this work differs from prior personalization literature, and the core contributions of the project.}
+
+\begin{frame}{Prior Work on Personalization}
+    \Large
+    \begin{itemize}
+        \item Much of the literature focuses on \textbf{text-level personalization}, such as style, tone, or preference alignment.
+        \item Many approaches model \textbf{synthetic personas} rather than real user behavior.
+        \item Evaluation is typically based on text similarity or preference matching, not real-world actions.
+        \item As a result, it remains unclear whether these methods capture how a user actually behaves.
+    \end{itemize}
+
+    \vspace{0.4cm}
+    \takeaway{Prior work personalizes how models respond, but not how they predict user behavior.}
+\end{frame}
+
+
+\begin{frame}{This Work}
+    \begin{block}{One-Sentence Summary}
+        \large
+        I study user-level personalization as the time-gated prediction of a specific person's decisions in real prediction markets.
+    \end{block}
+
+
+    \vspace{0.25cm}
+    {\large \textbf{Contributions}}
+    \begin{itemize} \large
+        \item Reframe personalization from text generation to \textbf{downstream decision prediction}.
+        \item Build a benchmark from real Manifold user histories rather than synthetic personas.
+        \item per-user PEFT, and agentic retrieval on the same long-horizon benchmark.
+        \item Measure not only accuracy, but also training and inference-time resource tradeoffs.
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Why Prediction Markets?}
+    \Large
+    \begin{itemize}
+        \item Human decision-making data is rarely available at scale due to privacy concerns
+        \item Sequential and timestamped user actions
+        \item Rich contract context: question text, descriptions, market state, participant counts
+        \item User reasoning signals such as comments and repeated participation
+        \item Large enough histories to study persistent individual behavior
+    \end{itemize}
+\end{frame}
+

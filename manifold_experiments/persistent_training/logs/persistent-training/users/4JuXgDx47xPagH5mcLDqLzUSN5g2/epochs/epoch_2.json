@@ -1,0 +1,74 @@
+{
+  "bake_response": {
+    "adapter_id": "user-4JuXgDx47xPagH5mcLDqLzUSN5g2",
+    "bake_factor": 0.8702298546935745,
+    "scale": 0.7572999999999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_2"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.7572999999999999,
+  "ema_lambda_previous": 0.7989999999999999,
+  "epoch_index": 2,
+  "epoch_total_training_seconds": 12958.317144296598,
+  "improved": false,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999,
+    0.7572999999999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.5823970037453183,
+    "0.33": 0.6557428214731585,
+    "0.66": 0.6676029962546817,
+    "1.0": 0.5664794007490637
+  },
+  "lambda_star": 0.66,
+  "phase_durations_seconds": {
+    "persist": 0.2360422839410603,
+    "setup": 15.332516503985971,
+    "train": 4452.6580185578205,
+    "validate": 8490.09056695085
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T16:00:02.077441+00:00",
+      "started_at": "2026-03-12T16:00:02.070880+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T16:00:02.070562+00:00",
+      "started_at": "2026-03-12T16:00:01.834513+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T12:24:19.084823+00:00",
+      "started_at": "2026-03-12T12:24:03.752313+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T13:38:31.743174+00:00",
+      "started_at": "2026-03-12T12:24:19.085158+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T16:00:01.834127+00:00",
+      "started_at": "2026-03-12T13:38:31.743576+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.7572999999999999,
+  "train_count": 7272,
+  "training_token_usage_epoch": {
+    "calls": 7272,
+    "input_tokens": 12764142,
+    "output_tokens": 63875,
+    "total_tokens": 12828017
+  },
+  "updated_at": "2026-03-12T16:00:02.077472+00:00",
+  "val_count": 3204,
+  "val_star": 0.6676029962546817
+}

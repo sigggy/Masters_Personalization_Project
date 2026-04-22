@@ -1,0 +1,74 @@
+{
+  "bake_response": {
+    "adapter_id": "user-zgCIqq8AmRUYVu6AdQ9vVEJN8On1",
+    "bake_factor": 0.8366600265340756,
+    "scale": 0.7,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_1",
+    "best_epoch_1"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.7,
+  "ema_lambda_previous": 1.0,
+  "epoch_index": 1,
+  "epoch_total_training_seconds": 12244.67445532605,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7
+  ],
+  "lambda_metrics": {
+    "0.0": 0.6555382215288612,
+    "0.33": 0.6031201248049922,
+    "0.66": 0.6065522620904836,
+    "1.0": 0.6511700468018721
+  },
+  "lambda_star": 0.0,
+  "phase_durations_seconds": {
+    "persist": 0.33048091595992446,
+    "setup": 8.824569135904312,
+    "train": 5385.578135501128,
+    "validate": 6849.941269773059
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T07:03:59.422563+00:00",
+      "started_at": "2026-03-12T07:03:59.417187+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T07:03:59.416848+00:00",
+      "started_at": "2026-03-12T07:03:59.086363+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T03:40:03.565761+00:00",
+      "started_at": "2026-03-12T03:39:54.741198+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T05:09:49.144194+00:00",
+      "started_at": "2026-03-12T03:40:03.566078+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T07:03:59.086017+00:00",
+      "started_at": "2026-03-12T05:09:49.144752+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.7,
+  "train_count": 7272,
+  "training_token_usage_epoch": {
+    "calls": 7272,
+    "input_tokens": 11348451,
+    "output_tokens": 62210,
+    "total_tokens": 11410661
+  },
+  "updated_at": "2026-03-12T07:03:59.422600+00:00",
+  "val_count": 3205,
+  "val_star": 0.6555382215288612
+}

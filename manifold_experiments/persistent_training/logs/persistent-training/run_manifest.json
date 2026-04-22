@@ -1,0 +1,110 @@
+{
+  "base_model": {
+    "hash": "TODO(server): expose model hash",
+    "name": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "TODO(server): expose model revision"
+  },
+  "best_checkpoint_semantics": {
+    "description": "best checkpoint already includes baked scaling and must be evaluated at lambda=1.0",
+    "enforce_best_lambda_on_eval": false
+  },
+  "code_version": {
+    "runner_git_commit": "9c9c0d472e51e37452ce2a409c808c680a5861ac",
+    "worker_git_commit": "TODO(server): expose worker git hash"
+  },
+  "config": {
+    "allowed_outcome_types": [
+      "BINARY",
+      "MULTIPLE_CHOICE"
+    ],
+    "deterministic_validation": true,
+    "early_stopping_patience": 3,
+    "ema_alpha": 0.3,
+    "ema_convergence_threshold": 0.05,
+    "ema_convergence_window": 3,
+    "ema_history_limit": 10,
+    "ema_min_scale": 0.1,
+    "epochs_per_user": 4,
+    "lambda_grid": [
+      0.0,
+      0.33,
+      0.66,
+      1.0
+    ],
+    "lambda_train_value": 1.0,
+    "max_bets_per_user": 13000,
+    "max_comment_chars": 900,
+    "notes": "Lets ride (train)",
+    "run_name": "persistent-training",
+    "strong_user_limit": 16,
+    "tensorboard_enabled": true,
+    "tensorboard_flush_secs": 10,
+    "tensorboard_log_subdir": "tensorboard",
+    "top_k_contexts": 5,
+    "total_context_token_budget": 3400,
+    "train_split_ratio": 0.59,
+    "val_batch_size": 24,
+    "val_split_ratio": 0.26,
+    "worker_count": 4
+  },
+  "created_at": "2026-03-15T19:29:51.174591+00:00",
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_policy": {
+    "evaluation_lambda": 1.0,
+    "lambda_applied_at": [
+      "adapter init/load",
+      "validation sweep",
+      "bake_scale_between_epochs",
+      "worker cleanup"
+    ],
+    "lambda_train": 1.0,
+    "weights_saved_are_baked_adapter": true
+  },
+  "lora_config": {
+    "alpha": "16",
+    "dropout": "0.2",
+    "rank": "16",
+    "target_modules": "q_proj,v_proj"
+  },
+  "optimizer_config": {
+    "batch": "per-example train_step",
+    "grad_accum": "TODO(client): add accumulation if needed",
+    "learning_rate": "5e-5",
+    "max_steps_per_bet": 1,
+    "weight_decay": "TODO(server): expose optimizer weight decay"
+  },
+  "run_id": "persistent-training",
+  "split_policy": {
+    "split_freeze_policy": "if users/<user_id>/splits.json exists, reuse exactly; do not regenerate",
+    "test_ratio": 0.15000000000000002,
+    "train_ratio": 0.59,
+    "val_ratio": 0.26
+  },
+  "users_included": [
+    "4JuXgDx47xPagH5mcLDqLzUSN5g2",
+    "7HhTMy4xECaVKvl5MmEAfVUkRCS2",
+    "7zrgCUnRxNec0U45P15f05GVjCB2",
+    "BgCeVUcOzkexeJpSPRNomWQaQaD3",
+    "EJQOCF3MfLTFYbhiKncrNefQDBz1",
+    "Iua2KQvL6KYcfGLGNI6PVeGkseo1",
+    "JlVpsgzLsbOUT4pajswVMr0ZzmM2",
+    "OEbsAczmbBc4Sl1bacYZNPJLLLc2",
+    "X7eEaQER2RauGtssmqMAv5PbFln2",
+    "gIQ6gmJBOacQH0JkEUDGXVCKMXu2",
+    "q1OyKbMDf7hmBe9WZLwOhI3FvU32",
+    "rEHBdwqHM8fIdcrwBemaavsY6GQ2",
+    "sbeStmGsSKehLyVHwZDUTcAXtme2",
+    "srFlJRuVlGa7SEJDM4cY9B5k4Lj2",
+    "uIA81X2m3aVLEl1DqDBJfR1nJ0n2",
+    "zgCIqq8AmRUYVu6AdQ9vVEJN8On1"
+  ],
+  "validation_config": {
+    "batch_size": 24,
+    "deterministic": true
+  }
+}

@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage{times}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage[dvipsnames]{xcolor}
+
+\newcommand{\InlineMarker}[1]{\textsuperscript{\textcolor{BrickRed}{[#1]}}}
+\newcommand{\CiteMarker}[1]{\textsuperscript{\textcolor{Magenta}{[#1]}}}
+\newcommand{\SectionFeedback}[1]{\textcolor{RoyalBlue}{\small\textbf{Section Feedback:} #1}}
+
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.5em}
+\setlist[itemize]{topsep=6pt,itemsep=2pt,parsep=2pt,partopsep=0pt}
+\setlength{\parindent}{0pt}
+
+\geometry{left=1.4in,right=1.4in,top=0.7in,bottom=.7in}
+
+
+\title{User-Level Downstream Personalization for Decision Making}
+\author{Jack ``Siggy'' Sigler \\ Colorado School of Mines}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Problem}
+Large language models can solve a wide range of reasoning tasks, yet they do not adapt to the decision behavior of a specific individual after deployment \cite{openai2023gpt4}. Most personalization today remains limited to surface signals such as style choice or prompt retrieval, rather than learning how a person updates beliefs, weighs evidence, or converts uncertainty into concrete actions \cite{zhang2024personalization}.\bigskip
+
+The personalization literature distinguishes between personalized \textbf{text generation} and \textbf{downstream personalization}, where the model improves performance on a task rather than the quality of text \cite{zhang2024personalization}. \textbf{User-level personalization} is the finest granularity in this space, where a model adapts to a single person rather than a population or persona \cite{zhang2024personalization}. Decision-making is a particularly compelling target for this level of personalization because it reflects reasoning under uncertainty rather than stylistic preference \cite{bedi2025medhelm, mandi2023decisionfocused}.\bigskip
+
+Prediction markets such as Manifold provide a natural testbed for this goal. Market participation is inherently sequential, timestamped, and contextualized by reasoning signals such as comments, stake sizing, and timing. This structure enables evaluation of whether a model can internalize a user's decision policy and generalize it to new, unseen situations \cite{bourgin2019cognitive, rothschild2016trading}.
+
+
+
+
+\section{Gap in Current Work}
+Existing research on prediction markets studies market-level behavior, not individual decision policies \cite{burgi2025makersandtakers, rahman2025marketmicrostructure, rasooly2025manipulable, zhang2023abm}. Behavioral work in this domain remains descriptive rather than predictive.\bigskip
+
+Personalization research in LLMs has focused on text generation or recommendation tasks, not sequential decision modeling \cite{convai2dataset, zhang2018personachat}. Approaches such as population-level fine-tuning and persona-level conditioning do not capture how a specific user's decision logic evolves over time \cite{li2024big5chat, tan2024democratizing, zhao2025personalens}.\bigskip 
+
+There is currently no dataset or benchmark for user-level downstream personalization in decision contexts \cite{zhang2018personachat,zhao2025personalens,geng2023p5}. Existing evaluation methods measure similarity of text or preferences, not accuracy of predicted actions \cite{li2024big5chat}. As a result, there is no standard way to test whether a model has actually learned an individual decision policy.
+
+
+\section{Research Goal}
+This project tests whether user-level personalization can learn and generalize a Manifold trader's decision policy, and when retrieval alone suffices versus parameter adaptation. We compare three ways of using historical behavior:
+
+\subsection*{Personalization Regimes}
+\begin{itemize}
+    \item \textbf{Random Context Prompting (baseline):} Supply user history without relevance filtering to measure the benefit of raw exposure.
+    \item \textbf{Retrieval-Augmented Generation:} Retrieve top-$k$ past decisions and comments while keeping model weights frozen so personalization arises purely from context.
+    \item \textbf{Per-user LoRA:} Update a lightweight adapter with past decisions so the policy is represented directly in the model parameters instead of only through retrieved history.
+\end{itemize}
+
+Ultimately, the goal is to create per-user adapters that outperform retrieval-based personalization and make forward-looking decisions more accurately than RAG or RCP baselines. Matching a user's future decisions is a first concrete step toward meaningful personalization because it requires modeling not just language style, but the underlying reasoning process that drives action.
+
+\section{Dataset}
+\subsection*{Source}
+Data is collected from the Manifold API and stored in a relational PostgreSQL schema with raw staging tables and cleaned analytical tables.
+
+\subsection*{Core Tables}
+\begin{itemize}
+    \item \textbf{Users:} Profile metadata and account attributes.
+    \item \textbf{Bets:} Timestamped records of user decisions.
+    \item \textbf{Contracts:} Market text and state at the time of each decision.
+    \item \textbf{Comments:} User-authored reasoning traces that contextualize actions.
+\end{itemize}
+
+\subsection*{Historical Retention}
+\begin{itemize}
+    \item Raw API responses are preserved in staging tables for reproducibility.
+    \item Clean normalized tables feed modeling and training workflows.
+\end{itemize}
+
+\subsection*{Strong User Subset}
+A fifth table filters for users that are eligible for personalization. Candidates must exhibit:
+\begin{itemize}
+    \item Sufficient interaction history (for example, more than 500--1000 bets).
+    \item Sustained participation across multiple time windows.
+    \item Evidence that the account is not automated.
+    \item A nontrivial comment history linking actions to justifications.
+\end{itemize}
+This subset provides the longitudinal signal needed for user-level downstream personalization and removes accounts whose data is too sparse to support representation-level learning.
+
+
+\section{Experiment Setup}
+\subsection{Single LoRA adapter per strong user}
+\textbf{Task Definition -} The model predicts a structured decision tuple with the following components:
+\begin{itemize}
+    \item Decision direction.
+    \item Position size.
+    \item Market price interaction (before versus after bet).
+    \item Timing relative to market age.
+\end{itemize}
+
+\textbf{Training Instance Composition}
+\begin{itemize}
+    \item User background and profile features gathered from the clean user table.
+    \item Authored contracts and prior market participation.
+    \item Historical user comments that expose reasoning.
+    \item Current contract context required for a new decision.
+    \item Ground-truth user action for supervision.
+\end{itemize}
+
+\textbf{Model Configuration}
+\begin{itemize}
+    \item Base model: candidate backbones include Llama, Mistral, or Gwen.
+    \item Adapter: LoRA with rank 8--32 (to be tuned).
+    \item Target modules: compare attention-only versus attention plus feed-forward adaptation.
+    \item Objective: cross-entropy over the structured decision tuple.
+\end{itemize}
+
+\subsection{Manifold RAG for Strong Users}
+\begin{itemize}
+    \item Data store: PostgreSQL with \texttt{pgvector} for dense retrieval.
+    \item Embeddings: past bets, comments, and authored contracts embedded via a model such as BGE-M3, E5-large-v2, or Instructor-XL.
+    \item Retrieval scope: user-specific, top-$k$ similarity with temporal filtering to prevent future leakage.
+    \item Prompting: retrieved items formatted as behavioral exemplars and inserted before the new contract context to guide inference.
+\end{itemize}
+
+
+\subsection{Random Context Prompting}
+Uses the same prompt format as retrieval-augmented generation but replaces retrieved exemplars with randomly sampled user history (\# is TBD). This establishes a lower bound where the personalization signal ignores relevance.
+
+
+\newpage
+
+\section{Running Experiments}
+\subsection*{Data Splits}
+\begin{itemize}
+    \item Decision history for each strong user is partitioned into train, validation, and test sets.
+    \item Splits are ordered temporally to avoid future leakage.
+    \item Comments and authored markets in the test set remain eligible as training data if they occur before the decision timestamp.
+\end{itemize}
+
+\subsection*{Experiment Conditions}
+\begin{itemize}
+    \item \textbf{LoRA (representation-level):} Train a per-user adapter on the train split, use validation for early stopping, and evaluate on held-out decisions without retrieval.
+    \item \textbf{RAG (retrieval-only):} Build the \texttt{pgvector} index from train (and optionally validation) data, retrieve user-scoped items timestamped before each decision, and keep model weights frozen.
+    \item \textbf{RCP (random baseline):} Mirror the RAG prompt structure but substitute random, time-valid user history to quantify the value of relevance. 
+\end{itemize}
+
+\subsection*{Evaluation}
+\begin{itemize}
+    \item All models are evaluated on the same held-out decisions from the test split.
+    \item \textbf{Action accuracy:} Checks whether the predicted decision tuple matches the user's observed action.
+    \item \textbf{Policy conviction and magnitude:} Measures how well the model mirrors timing and sizing behaviors, not just direction.
+\end{itemize}
+
+\section{Expected Contributions}
+This project contributes the first evaluation of user-level downstream personalization in a decision-making environment rather than a text or recommendation task. Concretely, it will provide:
+\begin{itemize}
+    \item A dataset of strong Manifold users suitable for learning longitudinal decision policies.
+    \item A controlled comparison of three personalization mechanisms (RCP, RAG, LoRA) on the same task.
+    \item Evidence on whether representation-level personalization improves prediction of future user actions.
+    \item A baseline experimental framework that can evolve into a benchmark for personalized decision modeling.
+\end{itemize}
+
+\section{Future Work}
+Follow-on directions include:
+\begin{itemize}
+    \item Temporal bootstrapping that tracks performance as user history grows over time.
+    \item Hybrid personalization that combines retrieval with representation-level adaptation.
+    \item Dynamic evaluation via streaming or incremental fine-tuning approaches that continue adapting during user activity.
+\end{itemize}
+
+\newpage 
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

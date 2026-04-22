@@ -1,0 +1,74 @@
+{
+  "bake_response": {
+    "adapter_id": "user-EJQOCF3MfLTFYbhiKncrNefQDBz1",
+    "bake_factor": 0.8938679992034617,
+    "scale": 0.7989999999999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_1",
+    "best_epoch_1"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.7989999999999999,
+  "ema_lambda_previous": 1.0,
+  "epoch_index": 1,
+  "epoch_total_training_seconds": 12806.074774464127,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.6952002445735249,
+    "0.33": 0.7850810149801284,
+    "0.66": 0.77957811066952,
+    "1.0": 0.772852338734332
+  },
+  "lambda_star": 0.33,
+  "phase_durations_seconds": {
+    "persist": 0.3568952768109739,
+    "setup": 28.221856132149696,
+    "train": 5959.986784319859,
+    "validate": 6817.509238735307
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T03:39:54.672384+00:00",
+      "started_at": "2026-03-12T03:39:54.666556+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T03:39:54.666232+00:00",
+      "started_at": "2026-03-12T03:39:54.309331+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T00:06:56.811937+00:00",
+      "started_at": "2026-03-12T00:06:28.590082+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T01:46:16.798889+00:00",
+      "started_at": "2026-03-12T00:06:56.812126+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T03:39:54.308932+00:00",
+      "started_at": "2026-03-12T01:46:16.799695+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.7989999999999999,
+  "train_count": 7423,
+  "training_token_usage_epoch": {
+    "calls": 7423,
+    "input_tokens": 11648503,
+    "output_tokens": 60664,
+    "total_tokens": 11709167
+  },
+  "updated_at": "2026-03-12T03:39:54.672423+00:00",
+  "val_count": 3271,
+  "val_star": 0.7850810149801284
+}

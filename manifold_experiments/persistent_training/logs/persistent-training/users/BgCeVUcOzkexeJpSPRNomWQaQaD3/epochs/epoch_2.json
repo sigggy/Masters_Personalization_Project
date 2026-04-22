@@ -1,0 +1,75 @@
+{
+  "bake_response": {
+    "adapter_id": "user-BgCeVUcOzkexeJpSPRNomWQaQaD3",
+    "bake_factor": 0.9269843580125826,
+    "scale": 0.8593,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_2",
+    "best_epoch_2"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.8593,
+  "ema_lambda_previous": 0.7989999999999999,
+  "epoch_index": 2,
+  "epoch_total_training_seconds": 11571.133990637492,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999,
+    0.8593
+  ],
+  "lambda_metrics": {
+    "0.0": 0.5159844636988348,
+    "0.33": 0.5258440394383029,
+    "0.66": 0.523453839259038,
+    "1.0": 0.5380938153570362
+  },
+  "lambda_star": 1.0,
+  "phase_durations_seconds": {
+    "persist": 0.329557113815099,
+    "setup": 16.170346464961767,
+    "train": 6144.850965913851,
+    "validate": 5409.783121144865
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T23:06:42.559620+00:00",
+      "started_at": "2026-03-12T23:06:42.553226+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T23:06:42.552902+00:00",
+      "started_at": "2026-03-12T23:06:42.223341+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T19:54:07.588157+00:00",
+      "started_at": "2026-03-12T19:53:51.417817+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T21:36:32.439447+00:00",
+      "started_at": "2026-03-12T19:54:07.588492+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T23:06:42.223075+00:00",
+      "started_at": "2026-03-12T21:36:32.439965+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.8593,
+  "train_count": 7596,
+  "training_token_usage_epoch": {
+    "calls": 7596,
+    "input_tokens": 13402018,
+    "output_tokens": 71631,
+    "total_tokens": 13473649
+  },
+  "updated_at": "2026-03-12T23:06:42.559668+00:00",
+  "val_count": 3347,
+  "val_star": 0.5380938153570362
+}

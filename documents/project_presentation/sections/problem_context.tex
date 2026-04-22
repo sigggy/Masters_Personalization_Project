@@ -1,0 +1,100 @@
+\section{Problem Context}
+
+%\sectiontransition{Problem Context}{Why current personalization systems still fail to model how a specific user reasons and makes decisions.}
+
+\begin{frame}{Problem Motivation - Strong Human Collaboration}
+    \begin{itemize} \Large
+        \item \textbf{I believe collaboration is one of the most unique and powerful things humans do}
+        \item Strong collaboration improves over time as people learn how others think .
+        \item This shared understanding makes interaction more efficient and personalized.
+        \item The best collaborators do not just communicate, they anticipate each other's decisions.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Problem Motivation - Strong Human Collaboration}
+    \begin{columns}[c,onlytextwidth]
+        \column{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{../project_report/build/cook.png}
+
+        \column{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{../project_report/build/clean.png}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Collaborting with LLMs: Reality}
+    \centering
+    \includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{../project_report/build/talk.png}
+\end{frame}
+
+
+\begin{frame}{Collaborating with LLMs: The Goal}
+    \Large
+    \begin{block}{The Goal}
+    What if I could have the same kind of implicit understanding with a model?
+    \end{block}
+    \begin{itemize} 
+        \item I would not need to repeatedly explain my preferences, goals, or prior context.
+        \item Instead of telling the model what to do each time, it would already understand how I approach decisions.
+        \item This kind of personalization raises the ceiling of how effectively I can collaborate with a model.
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Current Personalization Efforts}
+    \small
+    \begin{columns}[T,onlytextwidth]
+        \column{0.30\textwidth}
+        \begin{block}{1. Stateless}
+            \centering
+            \vspace{0.2cm}
+            \Large One conversation\\context only
+            \vspace{0.2cm}
+        \end{block}
+
+
+        \column{0.30\textwidth}
+        \begin{block}{2. Prompt Personalization}
+            \centering
+            \vspace{0.2cm}
+            \Large Lightweight,\\manual customization
+            \vspace{0.2cm}
+        \end{block}
+
+        \column{0.30\textwidth}
+        \begin{block}{3. Memory / Retrieval}
+            \centering
+            \vspace{0.2cm}
+            \Large Deeper context,\\but still limited
+            \vspace{0.2cm}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+
+\begin{frame}{What Is Missing?}
+    \small
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \begin{block}{What Current Systems Do}
+            \begin{itemize}
+                \item Adapt to surface-level preferences and style
+                \item Personalize through prompts, memory, or retrieval
+                \item Improve continuity within or across conversations
+            \end{itemize}
+        \end{block}
+
+        \column{0.48\textwidth}
+        \begin{block}{What They Still Miss}
+            \begin{itemize}
+                \item How a user reasons and weighs evidence
+                \item How beliefs update over time
+                \item A persistent representation of a specific user's decision process
+            \end{itemize}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.4cm}
+    \takeaway{Current systems personalize interaction, but they still do not learn how a specific user thinks through decisions over time.}
+\end{frame}

@@ -1,0 +1,66 @@
+{
+  "best_epoch": 1,
+  "best_lambda": 1.0,
+  "best_val_metric": 0.5149277688603532,
+  "checkpoint_meta": {
+    "bake_response": {
+      "adapter_id": "user-X7eEaQER2RauGtssmqMAv5PbFln2",
+      "bake_factor": 1.0,
+      "scale": 1.0,
+      "updated_tensors": 112
+    },
+    "checkpoint_tags_written": [
+      "last_epoch_3"
+    ],
+    "ema_lambda": 1.0,
+    "lambda_history_tail": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "last": {
+      "response": {
+        "adapter_id": "user-X7eEaQER2RauGtssmqMAv5PbFln2",
+        "checkpoint_bytes": 20226135,
+        "checkpoint_path": "/home/jacksigler/SN-personalization/lora_worker_checkpoints/user-X7eEaQER2RauGtssmqMAv5PbFln2/last_epoch_3.pt",
+        "tag": "last_epoch_3"
+      },
+      "saved_at": "2026-03-13T03:02:50.263773+00:00",
+      "tag": "last_epoch_3"
+    },
+    "requested_deactivation_reason": "ema_stop",
+    "safe_bake_scale": 1.0,
+    "training_token_usage": {
+      "calls": 21204,
+      "input_tokens": 36027309,
+      "output_tokens": 177753,
+      "total_tokens": 36205062
+    },
+    "training_token_usage_epoch": {
+      "calls": 7068,
+      "input_tokens": 12009103,
+      "output_tokens": 59251,
+      "total_tokens": 12068354
+    },
+    "validation": {
+      "ema_converged": true,
+      "ema_lambda": 1.0,
+      "ema_lambda_previous": 1.0,
+      "epoch_index": 3,
+      "lambda_metrics": {
+        "0.0": 0.39678972712680577,
+        "0.33": 0.4375601926163724,
+        "0.66": 0.4799357945425361,
+        "1.0": 0.5146067415730337
+      },
+      "lambda_star": 1.0,
+      "safe_bake_scale": 1.0,
+      "val_star": 0.5146067415730337
+    }
+  },
+  "epochs_completed": 3,
+  "last_error": "ema_stop",
+  "status": "idle",
+  "updated_at": "2026-03-13T01:21:32.170440+00:00",
+  "user_id": "X7eEaQER2RauGtssmqMAv5PbFln2"
+}

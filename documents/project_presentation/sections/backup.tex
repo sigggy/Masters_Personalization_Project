@@ -1,0 +1,47 @@
+\section{Backup}
+
+\sectiontransition{Backup}{Additional details, diagnostic plots, and extra material for follow-up questions.}
+
+\begin{frame}{Backup: Static Contract Context Shared Across Methods}
+    \small
+    \begin{itemize}
+        \item Question text
+        \item Market description
+        \item Outcome type
+        \item Market mechanism
+        \item Total volume
+        \item Unique bettor count
+    \end{itemize}
+
+    \vspace{0.6em}
+    \begin{block}{Reason for the Design}
+        The comparison keeps contract context fixed so that method differences come from how user context is constructed and used.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Backup: From Feature Engineering to Behavioral Retrieval}
+    \small
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \begin{block}{Original Feature Baseline}
+            \begin{itemize}
+                \item \texttt{prior\_bet\_count}
+                \item \texttt{days\_since\_last\_bet}
+                \item \texttt{candidate\_rank}
+            \end{itemize}
+        \end{block}
+
+        \column{0.48\textwidth}
+        \begin{block}{Final Project View}
+            \begin{itemize}
+                \item Retrieved historical bets
+                \item Retrieved historical comments
+                \item User statistics and recent actions
+                \item Dynamic tool-guided context assembly
+            \end{itemize}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.5em}
+    \takeaway{The project moved from hand-crafted low-dimensional features toward richer, retrieval-based representations of user behavior.}
+\end{frame}

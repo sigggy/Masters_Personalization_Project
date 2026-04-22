@@ -1,0 +1,74 @@
+{
+  "bake_response": {
+    "adapter_id": "user-OEbsAczmbBc4Sl1bacYZNPJLLLc2",
+    "bake_factor": 0.8938679992034617,
+    "scale": 0.7989999999999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_1",
+    "best_epoch_1"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.7989999999999999,
+  "ema_lambda_previous": 1.0,
+  "epoch_index": 1,
+  "epoch_total_training_seconds": 14416.814504227135,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.49231242312423124,
+    "0.33": 0.5169126691266913,
+    "0.66": 0.4978474784747847,
+    "1.0": 0.5138376383763837
+  },
+  "lambda_star": 0.33,
+  "phase_durations_seconds": {
+    "persist": 0.3235955419950187,
+    "setup": 8.908045512158424,
+    "train": 5798.330969227944,
+    "validate": 8609.251893945038
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T07:46:18.657855+00:00",
+      "started_at": "2026-03-12T07:46:18.651720+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T07:46:18.651397+00:00",
+      "started_at": "2026-03-12T07:46:18.327791+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T03:46:10.743872+00:00",
+      "started_at": "2026-03-12T03:46:01.835833+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T05:22:49.075150+00:00",
+      "started_at": "2026-03-12T03:46:10.744193+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T07:46:18.327478+00:00",
+      "started_at": "2026-03-12T05:22:49.075599+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.7989999999999999,
+  "train_count": 7380,
+  "training_token_usage_epoch": {
+    "calls": 7380,
+    "input_tokens": 10278172,
+    "output_tokens": 61470,
+    "total_tokens": 10339642
+  },
+  "updated_at": "2026-03-12T07:46:18.657887+00:00",
+  "val_count": 3252,
+  "val_star": 0.5169126691266913
+}

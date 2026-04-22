@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-03-17T14:48:24.982402+00:00",
+  "run_dir": "/home/jacksigler/SN-personalization/manifold_expierments/persistent_training/logs/persistent-training",
+  "run_summary_total_training_seconds": 913638.674635102,
+  "user_count": 16,
+  "users": [
+    {
+      "training_time_seconds": 46476.18428992573,
+      "training_token_usage": {
+        "calls": 29088,
+        "input_tokens": 51056568,
+        "output_tokens": 255500,
+        "total_tokens": 51312068
+      },
+      "training_token_usage_source": "state",
+      "user_id": "4JuXgDx47xPagH5mcLDqLzUSN5g2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 88523.9115005252,
+      "training_token_usage": {
+        "calls": 61344,
+        "input_tokens": 95201456,
+        "output_tokens": 515096,
+        "total_tokens": 95716552
+      },
+      "training_token_usage_source": "state",
+      "user_id": "7HhTMy4xECaVKvl5MmEAfVUkRCS2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 28804.95519586373,
+      "training_token_usage": {
+        "calls": 22062,
+        "input_tokens": 25729665,
+        "output_tokens": 189474,
+        "total_tokens": 25919139
+      },
+      "training_token_usage_source": "state",
+      "user_id": "7zrgCUnRxNec0U45P15f05GVjCB2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 57119.42186547909,
+      "training_token_usage": {
+        "calls": 37980,
+        "input_tokens": 67010090,
+        "output_tokens": 358155,
+        "total_tokens": 67368245
+      },
+      "training_token_usage_source": "state",
+      "user_id": "BgCeVUcOzkexeJpSPRNomWQaQaD3",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 87565.03071394283,
+      "training_token_usage": {
+        "calls": 51961,
+        "input_tokens": 81539521,
+        "output_tokens": 424648,
+        "total_tokens": 81964169
+      },
+      "training_token_usage_source": "state",
+      "user_id": "EJQOCF3MfLTFYbhiKncrNefQDBz1",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 103605.24343385408,
+      "training_token_usage": {
+        "calls": 53550,
+        "input_tokens": 94431736,
+        "output_tokens": 710010,
+        "total_tokens": 95141746
+      },
+      "training_token_usage_source": "state",
+      "user_id": "Iua2KQvL6KYcfGLGNI6PVeGkseo1",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 38533.65703327535,
+      "training_token_usage": {
+        "calls": 22296,
+        "input_tokens": 34135680,
+        "output_tokens": 230532,
+        "total_tokens": 34366212
+      },
+      "training_token_usage_source": "state",
+      "user_id": "JlVpsgzLsbOUT4pajswVMr0ZzmM2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 91971.564836164,
+      "training_token_usage": {
+        "calls": 51660,
+        "input_tokens": 71947204,
+        "output_tokens": 430290,
+        "total_tokens": 72377494
+      },
+      "training_token_usage_source": "state",
+      "user_id": "OEbsAczmbBc4Sl1bacYZNPJLLLc2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 34728.4961625915,
+      "training_token_usage": {
+        "calls": 21204,
+        "input_tokens": 36027309,
+        "output_tokens": 177753,
+        "total_tokens": 36205062
+      },
+      "training_token_usage_source": "state",
+      "user_id": "X7eEaQER2RauGtssmqMAv5PbFln2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 148.34903913596645,
+      "training_token_usage": {
+        "calls": 60,
+        "input_tokens": 114548,
+        "output_tokens": 532,
+        "total_tokens": 115080
+      },
+      "training_token_usage_source": "state",
+      "user_id": "gIQ6gmJBOacQH0JkEUDGXVCKMXu2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 34572.65144321136,
+      "training_token_usage": {
+        "calls": 22926,
+        "input_tokens": 36142986,
+        "output_tokens": 185133,
+        "total_tokens": 36328119
+      },
+      "training_token_usage_source": "state",
+      "user_id": "q1OyKbMDf7hmBe9WZLwOhI3FvU32",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 30782.150071590673,
+      "training_token_usage": {
+        "calls": 28308,
+        "input_tokens": 45749856,
+        "output_tokens": 245556,
+        "total_tokens": 45995412
+      },
+      "training_token_usage_source": "state",
+      "user_id": "rEHBdwqHM8fIdcrwBemaavsY6GQ2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 56065.247521349695,
+      "training_token_usage": {
+        "calls": 45498,
+        "input_tokens": 76598070,
+        "output_tokens": 494838,
+        "total_tokens": 77092908
+      },
+      "training_token_usage_source": "state",
+      "user_id": "sbeStmGsSKehLyVHwZDUTcAXtme2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 74385.84426515922,
+      "training_token_usage": {
+        "calls": 38155,
+        "input_tokens": 80441235,
+        "output_tokens": 492940,
+        "total_tokens": 80934175
+      },
+      "training_token_usage_source": "state",
+      "user_id": "srFlJRuVlGa7SEJDM4cY9B5k4Lj2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 60889.36621549912,
+      "training_token_usage": {
+        "calls": 44826,
+        "input_tokens": 62613618,
+        "output_tokens": 380646,
+        "total_tokens": 62994264
+      },
+      "training_token_usage_source": "state",
+      "user_id": "uIA81X2m3aVLEl1DqDBJfR1nJ0n2",
+      "warnings": []
+    },
+    {
+      "training_time_seconds": 79466.6010475345,
+      "training_token_usage": {
+        "calls": 50904,
+        "input_tokens": 79439157,
+        "output_tokens": 435470,
+        "total_tokens": 79874627
+      },
+      "training_token_usage_source": "state",
+      "user_id": "zgCIqq8AmRUYVu6AdQ9vVEJN8On1",
+      "warnings": []
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,74 @@
+{
+  "bake_response": {
+    "adapter_id": "user-sbeStmGsSKehLyVHwZDUTcAXtme2",
+    "bake_factor": 0.8938679992034617,
+    "scale": 0.7989999999999999,
+    "updated_tensors": 112
+  },
+  "checkpoint_tags_written": [
+    "last_epoch_1",
+    "best_epoch_1"
+  ],
+  "ema_converged": false,
+  "ema_lambda": 0.7989999999999999,
+  "ema_lambda_previous": 1.0,
+  "epoch_index": 1,
+  "epoch_total_training_seconds": 9394.614063172136,
+  "improved": true,
+  "lambda_grid": [
+    0.0,
+    0.33,
+    0.66,
+    1.0
+  ],
+  "lambda_history_tail": [
+    0.7989999999999999
+  ],
+  "lambda_metrics": {
+    "0.0": 0.3399162178336326,
+    "0.33": 0.35128665469778575,
+    "0.66": 0.3497905445840814,
+    "1.0": 0.34141232794733695
+  },
+  "lambda_star": 0.33,
+  "phase_durations_seconds": {
+    "persist": 0.32056785514578223,
+    "setup": 8.684115830808878,
+    "train": 4461.393079327885,
+    "validate": 4924.216300158296
+  },
+  "phase_timestamps": {
+    "finalize": {
+      "completed_at": "2026-03-12T09:41:22.774743+00:00",
+      "started_at": "2026-03-12T09:41:22.763277+00:00"
+    },
+    "persist": {
+      "completed_at": "2026-03-12T09:41:22.763024+00:00",
+      "started_at": "2026-03-12T09:41:22.442449+00:00"
+    },
+    "setup": {
+      "completed_at": "2026-03-12T07:04:56.832121+00:00",
+      "started_at": "2026-03-12T07:04:48.148014+00:00"
+    },
+    "train": {
+      "completed_at": "2026-03-12T08:19:18.225575+00:00",
+      "started_at": "2026-03-12T07:04:56.832494+00:00"
+    },
+    "validate": {
+      "completed_at": "2026-03-12T09:41:22.442184+00:00",
+      "started_at": "2026-03-12T08:19:18.225898+00:00"
+    }
+  },
+  "requested_deactivation_reason": null,
+  "safe_bake_scale": 0.7989999999999999,
+  "train_count": 7583,
+  "training_token_usage_epoch": {
+    "calls": 7583,
+    "input_tokens": 12766345,
+    "output_tokens": 82473,
+    "total_tokens": 12848818
+  },
+  "updated_at": "2026-03-12T09:41:22.774775+00:00",
+  "val_count": 3342,
+  "val_star": 0.35128665469778575
+}
